@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  fusion-worker-mac on the Mac. Runs one outbound poll every 30 s.
+  launchd will not start a second copy while one is still running.
+  The repo path placeholder __REPO_ROOT__ is replaced by the install script.
+  No token is stored in this file.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.pjrny.fusion-worker-mac</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__REPO_ROOT__/scripts/macos/fusion-worker-mac.sh</string>
+    <string>--once</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO_ROOT__</string>
+  <key>StartInterval</key>
+  <integer>30</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/fusion-build/fusion-worker-mac.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/fusion-build/fusion-worker-mac.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+</dict>
+</plist>
