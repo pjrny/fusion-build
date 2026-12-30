@@ -1,0 +1,18 @@
+test_deterministic_replay (reference.test_fusion_pixel.TestPixelInvariants.test_deterministic_replay) ... ok
+test_null_not_zero_for_absent_models (reference.test_fusion_pixel.TestPixelInvariants.test_null_not_zero_for_absent_models) ... ok
+test_single_writer_and_rollback (reference.test_fusion_pixel.TestPixelInvariants.test_single_writer_and_rollback) ... ok
+test_control_precision_f01a (reference.test_fusion_pixel.TestStandingDBEResults.test_control_precision_f01a) ... ok
+test_fast_alpha_loss_exact (reference.test_fusion_pixel.TestStandingDBEResults.test_fast_alpha_loss_exact) ... ok
+test_fleet_mediant_bound_f08 (reference.test_fusion_pixel.TestStandingDBEResults.test_fleet_mediant_bound_f08) ... ok
+test_helium_ash_factor_f12 (reference.test_fusion_pixel.TestStandingDBEResults.test_helium_ash_factor_f12) ... ok
+test_ignition_minus_half_percent (reference.test_fusion_pixel.TestStandingDBEResults.test_ignition_minus_half_percent) ... ok
+test_knife_edge_exact_perturbations (reference.test_fusion_pixel.TestStandingDBEResults.test_knife_edge_exact_perturbations) ... ok
+test_q_eng_1000_impossibility_bounds_exact_arc_m (reference.test_fusion_pixel.TestStandingDBEResults.test_q_eng_1000_impossibility_bounds_exact_arc_m) ... ok
+test_q_eng_1000_impossibility_bounds_paper_rounded_m_1_34 (reference.test_fusion_pixel.TestStandingDBEResults.test_q_eng_1000_impossibility_bounds_paper_rounded_m_1_34) ... ok
+test_standing_675mw_q1000_plant_gains (reference.test_fusion_pixel.TestStandingDBEResults.test_standing_675mw_q1000_plant_gains) ... ok
+test_tritium_effective_burn_fraction (reference.test_fusion_pixel.TestStandingDBEResults.test_tritium_effective_burn_fraction) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK

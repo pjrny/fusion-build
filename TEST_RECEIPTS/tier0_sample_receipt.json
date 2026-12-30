@@ -1,0 +1,70 @@
+{
+  "channels": {
+    "blanket_neutronics": {
+      "imas_ids": "neutron_diagnostic",
+      "m_blanket_assumed": "564/479",
+      "tbr": null,
+      "writer": "absent"
+    },
+    "core_plasma": {
+      "alpha_heating_fraction": "200/201",
+      "evidence_label": "VERIFIED",
+      "imas_ids": "summary.global_quantities",
+      "knife_edge_sensitivity": "201",
+      "p_aux_mw": "27/40",
+      "p_fus_mw": "675",
+      "q_sci": "1000",
+      "tier": "PROVED",
+      "writer": "tier0_exact_kernel"
+    },
+    "edge_divertor": {
+      "imas_ids": "edge_profiles",
+      "q_peak_mw_m2": null,
+      "writer": "absent"
+    },
+    "equilibrium_magnets": {
+      "imas_ids": "equilibrium.time_slice.global_quantities",
+      "major_radius_m": "67/10",
+      "writer": "tier0_geometry_stub"
+    },
+    "fast_particles": {
+      "f_alpha_loss": "0",
+      "imas_ids": "distributions",
+      "writer": "tier0_exact_kernel"
+    },
+    "plant_power_balance": {
+      "config": "Helios-like, scaled loads (preconceptual)",
+      "evidence_label": "PLAUSIBLE",
+      "imas_ids": "plant_power_balance_extension",
+      "p_gross_mw": "339984459/1048052",
+      "p_net_mw": "5730202899/20961040",
+      "p_recirc_mw": "1069486281/20961040",
+      "p_th_mw": "14781933/19160",
+      "q_eng": "251840340/39610603",
+      "q_eng_ceiling": "230/11",
+      "q_wall": "524026000/39610603",
+      "q_wall_ceiling": "479/11",
+      "tier": "CONDITIONAL",
+      "writer": "tier0_exact_kernel"
+    },
+    "tritium_cycle": {
+      "imas_ids": "gas_injection",
+      "startup_inventory_kg": null,
+      "writer": "absent"
+    },
+    "voidcity_export_envelope": {
+      "ai_energy_gain_credit": "0",
+      "p_net_mw": "5730202899/20961040",
+      "q_eng": "251840340/39610603",
+      "q_sci": "1000",
+      "q_wall": "524026000/39610603",
+      "scenario_only": true,
+      "validity_domain": "0-D fixed-point steady state; no 2-D/3-D transport or exhaust solved",
+      "writer": "tier0_exact_kernel"
+    }
+  },
+  "concept_family": "tokamak",
+  "pixel_id": "PX-TOK-675",
+  "receipt_sha256": "b4bec7923db15bc1102e63c66209556e4c2edf164db5fc456965b2352d58c92b",
+  "schema": "voidcity-fusion-pixel/0.1"
+}
