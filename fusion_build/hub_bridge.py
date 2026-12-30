@@ -92,6 +92,8 @@ class HubBridge:
             )
         except ControlError as exc:
             return self._post_rejection(envelope, request, str(exc))
+        except Exception as exc:  # never crash the poll loop on one bad request
+            return self._post_rejection(envelope, request, f"INTERNAL_ERROR: {type(exc).__name__}: {exc}")
 
         posted = self._post_result(envelope, request, response)
         return {"ack": ack, "response": response, "posted": posted, "replay": replay}
