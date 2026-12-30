@@ -1,0 +1,27 @@
+# systemd user unit example for testival-ubuntu (or any Linux worker).
+# Install (operator only, not done by this repo):
+#   mkdir -p ~/.config/systemd/user
+#   cp scripts/linux/fusion-worker.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now fusion-worker.service
+#
+# Put FUSION_HUB_AGENT_TOKEN in ~/.config/fusion-build/worker.env
+# with mode 0600. Never commit that file.
+
+[Unit]
+Description=Fusion Build outbound hub worker (no inbound ports)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/fusion-build
+Environment=FUSION_HUB_AGENT_ID=fusion-worker-testival-ubuntu
+Environment=FUSION_HUB_BASE_URL=https://hybrid-agent-gateway.message-0ad.workers.dev
+Environment=FUSION_HUB_CHANNEL=general
+EnvironmentFile=-%h/.config/fusion-build/worker.env
+ExecStart=/usr/bin/env bash %h/fusion-build/scripts/linux/fusion-worker-loop.sh
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target

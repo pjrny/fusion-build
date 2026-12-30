@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fusion-build"
-version = "0.1.0"
+version = "0.3.0"
 description = "Siloed fusion simulation build: exact Tier-0 kernel, family packs, comparable results."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -22,6 +22,9 @@ hf = ["pyarrow>=14"]
 fusion-build-run = "fusion_build.run:main"
 fusion-build-workbench = "fusion_build.workbench:main"
 fusion-build-api = "fusion_build.api:main"
+fusion-build-hub-bridge = "fusion_build.hub_bridge:main"
+fusion-build-worker = "fusion_build.worker:main"
+fusion-build-mock-hub = "fusion_build.mock_hub:main"
 
 [tool.setuptools.packages.find]
 include = ["fusion_build*"]

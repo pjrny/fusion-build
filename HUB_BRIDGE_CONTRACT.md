@@ -110,3 +110,15 @@ All envelopes conform to HAG's `config/message-envelope.schema.json` and carry *
 - `T-DENY-02`: `fusion-node1` sending payload containing `"blind_test"` or `"vault"` → must be rejected by blind-channel guard.
 - `T-DENY-03`: Missing or wrong bearer token → `401 Unauthorized` (constant-time hash check).
 - `T-DENY-04`: Replayed `idempotency_key` → deduplicated / rejected without re-running solver.
+
+---
+
+## 7. P3 implementation notes (fusion-build only)
+
+The fusion-side client, mock hub, control surface, and outbound workers live in this repository. They do **not** modify `pjrny/hybrid-agent-gateway`.
+
+- Live HAG envelopes use `id/from/to/project/channel/type/status/body/ts`. Fusion request and result documents are JSON strings in `body`. The result body is the export-layer hub envelope.
+- Default live project/channel is `general` / `general`, because `fusion-sim` is not on the live registry.
+- Auth token env var: `FUSION_HUB_AGENT_TOKEN`. Agent id env var: `FUSION_HUB_AGENT_ID` (default `fusion-node1`).
+- Tests use `fusion_build.mock_hub` and make no live network calls.
+- Operator registration steps are in `docs/P3_HUB_AND_WORKERS.md`.

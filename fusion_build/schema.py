@@ -86,3 +86,11 @@ def validate_run_result(result: Dict[str, Any]) -> None:
 
 def validate_run_request(request: Dict[str, Any]) -> None:
     validate(request, load_schema("fusion_run_request.schema.json"))
+
+
+def validate_hub_request_schema(request: Dict[str, Any]) -> None:
+    validate(request, load_schema("hub_request.schema.json"))
+
+
+def validate_hypothesis_record_schema(record: Dict[str, Any]) -> None:
+    validate(record, load_schema("hypothesis_record.schema.json"))

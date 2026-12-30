@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pjrny/fusion-build/schemas/hub_request.schema.json",
+  "title": "FusionHubControlRequest",
+  "description": "Control request 3rd brain, VoidCity, Cloudflare, or Co-Scientist may send. Metadata only; no secrets. Legacy fusion_run_request documents (no request_type) are accepted as run_composite.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "requester", "idempotency_key"],
+  "properties": {
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "run_composite",
+        "get_result",
+        "list_families",
+        "sensitivity",
+        "cancel",
+        "submit_hypothesis"
+      ]
+    },
+    "request_id": { "type": "string", "minLength": 1 },
+    "requester": { "type": "string", "minLength": 1 },
+    "idempotency_key": { "type": "string", "minLength": 1 },
+    "family": { "type": "string", "minLength": 1 },
+    "parameters": { "type": "object" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string" },
+    "target_worker": { "type": "string", "minLength": 1 },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "claim"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "claim": { "type": "string", "minLength": 1 },
+        "family": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

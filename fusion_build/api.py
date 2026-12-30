@@ -11,16 +11,19 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from fusion_build.composites import all_composite_definitions, composite_definition
+from fusion_build.control import ControlError, handle_control_request
 from fusion_build.families import list_family_status, run_family
+from fusion_build.hypothesis import HypothesisError, default_hypothesis_store, store_hypothesis
+from fusion_build.jobs import default_job_store
 from fusion_build.result import build_run_result
 from fusion_build.tools import load_tools
 
 app = FastAPI(
     title="Fusion Build Workbench API",
-    version="0.2.0",
+    version="0.3.0",
     description=(
         "Headless API for family packs, composite runs, discrepancy bands, "
-        "and sensitivity ranks. Q_sci, Q_eng, and Q_wall stay separate."
+        "sensitivity ranks, and hub control requests. Q_sci, Q_eng, and Q_wall stay separate."
     ),
 )
 
@@ -31,6 +34,14 @@ class RunRequest(BaseModel):
     family: str = "tokamak"
     parameters: Dict[str, Any] = Field(default_factory=dict)
     run_id: Optional[str] = None
+    created_at: Optional[str] = None
+
+
+class HypothesisRequest(BaseModel):
+    request_id: str
+    requester: str = "co-scientist"
+    idempotency_key: Optional[str] = None
+    hypothesis: Dict[str, Any]
     created_at: Optional[str] = None
 
 
@@ -102,6 +113,7 @@ def create_run(request: RunRequest) -> Dict[str, Any]:
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     _RUNS[result["run_id"]] = result
+    default_job_store().put_result(result)
     return result
 
 
@@ -109,15 +121,16 @@ def create_run(request: RunRequest) -> Dict[str, Any]:
 def get_run(run_id: str) -> Dict[str, Any]:
     result = _RUNS.get(run_id)
     if result is None:
+        job = default_job_store().get(run_id)
+        result = None if job is None else job.get("result")
+    if result is None:
         raise HTTPException(status_code=404, detail=f"Unknown run {run_id}")
     return result
 
 
 @app.get("/runs/{run_id}/sensitivity")
 def get_sensitivity(run_id: str) -> Dict[str, Any]:
-    result = _RUNS.get(run_id)
-    if result is None:
-        raise HTTPException(status_code=404, detail=f"Unknown run {run_id}")
+    result = get_run(run_id)
     return {
         "run_id": run_id,
         "q_sci": result["q_sci"],
@@ -137,6 +150,61 @@ def preview_family(family: str) -> Dict[str, Any]:
         return run_family(family, {})
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/runs/{run_id}/cancel")
+def cancel_run(run_id: str) -> Dict[str, Any]:
+    store = default_job_store()
+    if store.get(run_id) is None and run_id in _RUNS:
+        store.put_result(_RUNS[run_id])
+    try:
+        job = store.cancel(run_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {
+        "run_id": run_id,
+        "status": job.get("cancel_status") or job["status"],
+        "cancelled": bool(job.get("cancelled")),
+    }
+
+
+@app.post("/control")
+def control(request: Dict[str, Any]) -> Dict[str, Any]:
+    try:
+        return handle_control_request(request, jobs=default_job_store())
+    except ControlError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/hypotheses")
+def submit_hypothesis(request: HypothesisRequest) -> Dict[str, Any]:
+    payload = {
+        "request_id": request.request_id,
+        "requester": request.requester,
+        "idempotency_key": request.idempotency_key or request.request_id,
+        "hypothesis": request.hypothesis,
+        "created_at": request.created_at,
+        "request_type": "submit_hypothesis",
+    }
+    try:
+        record = store_hypothesis(payload, default_hypothesis_store(), created_at=request.created_at)
+    except (HypothesisError, ControlError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {
+        "status": "STORED",
+        "auto_promote": False,
+        "evidence_label": "SPECULATIVE",
+        "calibration_status": "UNVALIDATED",
+        "hypothesis": record,
+    }
+
+
+@app.get("/hypotheses/{hypothesis_id}")
+def get_hypothesis(hypothesis_id: str) -> Dict[str, Any]:
+    record = default_hypothesis_store().get(hypothesis_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail=f"Unknown hypothesis {hypothesis_id}")
+    return record
 
 
 def main() -> None:
