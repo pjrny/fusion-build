@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pjrny/fusion-build/schemas/run_result.schema.json",
+  "title": "FusionBuildRunResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "input_hash",
+    "code_version",
+    "code_commit",
+    "family",
+    "pixel_graph",
+    "outputs",
+    "q_sci",
+    "q_eng",
+    "q_wall",
+    "evidence_label",
+    "tier",
+    "status",
+    "receipt_sha256",
+    "created_at"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "fusion-build-run-result/0.1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "input_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "code_version": { "type": "string", "minLength": 1 },
+    "code_commit": { "type": "string", "minLength": 1 },
+    "family": { "type": "string", "minLength": 1 },
+    "family_id": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": ["COMMITTED", "NONCONVERGED", "REJECTED", "DISABLED_UNTIL_VALIDATED"]
+    },
+    "reason": { "type": ["string", "null"] },
+    "maturity": { "type": ["string", "null"] },
+    "pixel_graph": { "type": ["object", "null"] },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "unit"],
+        "properties": {
+          "value": { "type": ["string", "null"] },
+          "unit": { "type": "string" }
+        }
+      }
+    },
+    "q_sci": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "unit": { "type": "string" }
+      }
+    },
+    "q_eng": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "unit": { "type": "string" }
+      }
+    },
+    "q_wall": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "unit": { "type": "string" }
+      }
+    },
+    "evidence_label": {
+      "type": "string",
+      "enum": ["VERIFIED", "PLAUSIBLE", "SPECULATIVE", "UNKNOWN"]
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["PROVED", "CONDITIONAL", "OPEN", "SEMANTICALLY_UNVERIFIED"]
+    },
+    "receipt_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "created_at": { "type": "string", "minLength": 1 },
+    "ai_energy_gain_credit": { "type": "string", "const": "0" }
+  }
+}

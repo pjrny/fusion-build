@@ -1,0 +1,12 @@
+{
+  "request_id": "req-tok675-001",
+  "requester": "voidcity",
+  "family": "tokamak",
+  "parameters": {
+    "p_fus_mw": 675,
+    "q_sci": 1000,
+    "plant_config": "eu_demo_fixed"
+  },
+  "idempotency_key": "idemp-tok675-001",
+  "created_at": "2026-12-30T00:00:00Z"
+}

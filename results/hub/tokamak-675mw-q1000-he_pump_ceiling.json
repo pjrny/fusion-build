@@ -1,0 +1,19 @@
+{
+  "channel": "fusion-sim",
+  "correlation_id": "tokamak-675mw-q1000-he_pump_ceiling",
+  "from_agent": "fusion-node1",
+  "idempotency_key": "tokamak-675mw-q1000-he_pump_ceiling",
+  "kind": "fusion.job.result",
+  "message_id": "msg-tokamak-675mw-q1000-he_pump_ceiling",
+  "payload": {
+    "evidence_label": "VERIFIED",
+    "fusion_family": "tokamak",
+    "q_eng": "616331/136610",
+    "q_sci": "1000",
+    "q_wall": "105000/13661",
+    "receipt_sha256": "10795e715ade634e3ce62f3ae777036d9717f1ee2bf1f6a0979aab8a6338ab28",
+    "solver_pack": "tier0_exact_kernel",
+    "status": "COMMITTED"
+  },
+  "project": "general"
+}

@@ -1,0 +1,291 @@
+{
+  "created_at": "2026-12-30T00:00:00Z",
+  "families": [
+    {
+      "active_tier": "tier0_exact_kernel_only",
+      "atlas_id": "A01",
+      "enabled": true,
+      "id": "FAM-A01",
+      "maturity": "high_open_stack",
+      "name": "Conventional Tokamak",
+      "notes": "Standing DBE baseline R = 5.4-6.7 m at 675 MW, Q_sci = 1000; Q_eng = 1.92-6.36.",
+      "primary_datasets": [
+        "FAIR-MAST",
+        "TokaMark",
+        "Fusion Equilibrium Challenge",
+        "TCV-X21",
+        "VEQDB"
+      ],
+      "primary_solvers": [
+        "tier0_exact_kernel",
+        "TORAX",
+        "FreeGS",
+        "PROCESS",
+        "Hermes-3",
+        "OpenMC",
+        "FESTIM",
+        "ASCOT5"
+      ],
+      "slug": "tokamak",
+      "status": "ACTIVE_TIER0"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A02",
+      "enabled": false,
+      "id": "FAM-A02",
+      "maturity": "medium_open_stack",
+      "name": "Spherical Tokamak (ST)",
+      "notes": "OpenSTEP is simulation-derived; FAIR-MAST and TokaMark share MAST shot ancestry.",
+      "primary_datasets": [
+        "FAIR-MAST",
+        "TokaMark",
+        "Fusion Equilibrium Challenge",
+        "OpenSTEP (simulation_derived)"
+      ],
+      "primary_solvers": [
+        "tier0_exact_kernel",
+        "TORAX",
+        "FreeGS",
+        "PROCESS"
+      ],
+      "slug": "spherical_tokamak",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A03",
+      "enabled": false,
+      "id": "FAM-A03",
+      "maturity": "medium_open_stack",
+      "name": "Stellarator",
+      "notes": "VMEX 0.18.3 mesh/drift-sign audit open (Dec 29 discovery).",
+      "primary_datasets": [
+        "VEQDB"
+      ],
+      "primary_solvers": [
+        "tier0_exact_kernel",
+        "DESC",
+        "VMEX",
+        "SIMSOPT",
+        "OpenMC"
+      ],
+      "slug": "stellarator",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A01-compact",
+      "enabled": false,
+      "id": "FAM-A01C",
+      "maturity": "medium_open_stack",
+      "name": "Compact High-Field HTS / SMR-Style Tokamak",
+      "notes": "ARC-like eta_th=0.46, M=1.3438 exact (1.34 rounded); Park et al. SPARC lambda_q sensitivity applies.",
+      "primary_datasets": [
+        "VEQDB"
+      ],
+      "primary_solvers": [
+        "tier0_exact_kernel",
+        "TORAX",
+        "PROCESS",
+        "FreeGS"
+      ],
+      "slug": "compact_hts",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A04",
+      "enabled": false,
+      "id": "FAM-A04",
+      "maturity": "low_early_open",
+      "name": "Magnetic Mirror",
+      "notes": "Registered per Concept Atlas; no mature integrated open mirror plant simulator yet.",
+      "primary_datasets": [],
+      "primary_solvers": [
+        "tier0_exact_kernel"
+      ],
+      "slug": "mirror",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A05",
+      "enabled": false,
+      "id": "FAM-A05",
+      "maturity": "gap_no_mature_open_sim",
+      "name": "Field-Reversed Configuration (FRC)",
+      "notes": "Honest gap: no mature open-source whole-device FRC simulator found in inventory.",
+      "primary_datasets": [],
+      "primary_solvers": [
+        "tier0_exact_kernel"
+      ],
+      "slug": "frc",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A06",
+      "enabled": false,
+      "id": "FAM-A06",
+      "maturity": "low_early_open",
+      "name": "Sheared-Flow Z-Pinch / Dense Plasma Focus (DPF)",
+      "notes": "Only small/early open scripts exist; disabled until validated adapter passes.",
+      "primary_datasets": [],
+      "primary_solvers": [
+        "tier0_exact_kernel"
+      ],
+      "slug": "z_pinch_dpf",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A07",
+      "enabled": false,
+      "id": "FAM-A07",
+      "maturity": "gap_no_mature_open_sim",
+      "name": "Magnetized Target Fusion (MTF)",
+      "notes": "Honest gap: no mature open MTF simulator.",
+      "primary_datasets": [],
+      "primary_solvers": [
+        "tier0_exact_kernel"
+      ],
+      "slug": "mtf",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A08",
+      "enabled": false,
+      "id": "FAM-A08",
+      "maturity": "licensed_dominated",
+      "name": "Laser / Inertial Confinement Fusion (ICF / IFE)",
+      "notes": "FLASH requires license; HYDRA is not publicly available.",
+      "primary_datasets": [],
+      "primary_solvers": [
+        "tier0_exact_kernel",
+        "OpenMC"
+      ],
+      "slug": "laser_icf",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    },
+    {
+      "active_tier": null,
+      "atlas_id": "A-IEC",
+      "enabled": false,
+      "id": "FAM-IEC",
+      "maturity": "low_educational_only",
+      "name": "Homemade Fusor / Inertial Electrostatic Confinement (IEC)",
+      "notes": "Small educational/hobbyist codes only; Q << 1 physics regime.",
+      "primary_datasets": [],
+      "primary_solvers": [
+        "tier0_exact_kernel"
+      ],
+      "slug": "fusor_iec",
+      "status": "DISABLED_UNTIL_VALIDATED"
+    }
+  ],
+  "notes": "Tier-0 0-D algebraic ledgers. Not a validated reactor design. Q_sci, Q_eng, and Q_wall are reported separately.",
+  "q_sci_ledger": [
+    {
+      "alpha_heating_fraction": "2/3",
+      "q_eng": "44415/44584",
+      "q_sci": "10",
+      "q_wall": "11250/5573",
+      "receipt_sha256": "cf5147dbaac758150f6a98f3466cc74e5aa6878c5b1c2f5f9ad5adfae55e7901",
+      "run_id": "tokamak-675mw-q10-eu_demo_fixed"
+    },
+    {
+      "alpha_heating_fraction": "20/21",
+      "q_eng": "82755/47048",
+      "q_sci": "100",
+      "q_wall": "22500/5881",
+      "receipt_sha256": "8d8cb71cd0bcc9ef708857a6f78fdec037575799715f252cc6534d0961436b60",
+      "run_id": "tokamak-675mw-q100-eu_demo_fixed"
+    },
+    {
+      "alpha_heating_fraction": "200/201",
+      "q_eng": "164295/85672",
+      "q_sci": "1000",
+      "q_wall": "45000/10709",
+      "receipt_sha256": "5056dcc1a8f0699e7c5f9cda92c487a9cafc07e2246f567f96b20c740504743d",
+      "run_id": "tokamak-675mw-q1000-eu_demo_fixed"
+    },
+    {
+      "alpha_heating_fraction": "2000/2001",
+      "q_eng": "1641735/848296",
+      "q_sci": "10000",
+      "q_wall": "450000/106037",
+      "receipt_sha256": "877c07b3a4d0a9916c130c305f88fabd57cb99837573e3cca213496676cf4233",
+      "run_id": "tokamak-675mw-q10000-eu_demo_fixed"
+    }
+  ],
+  "runs": [
+    "tokamak-675mw-q1000-eu_demo_fixed",
+    "tokamak-675mw-q1000-eu_demo_scaled",
+    "tokamak-675mw-q1000-he_pump_ceiling",
+    "tokamak-675mw-q1000-helios_fixed",
+    "tokamak-675mw-q1000-helios_scaled",
+    "tokamak-675mw-q10-eu_demo_fixed",
+    "tokamak-675mw-q100-eu_demo_fixed",
+    "tokamak-675mw-q10000-eu_demo_fixed"
+  ],
+  "schema": "fusion-build-results-index/0.1",
+  "standing_675mw_q1000": {
+    "eu_demo_fixed": {
+      "config": "EU-DEMO-like, fixed loads",
+      "evidence_label": "VERIFIED",
+      "q_eng": "164295/85672",
+      "q_eng_rounded": 1.9177,
+      "q_sci": "1000",
+      "q_wall": "45000/10709",
+      "q_wall_rounded": 4.2021,
+      "receipt_sha256": "5056dcc1a8f0699e7c5f9cda92c487a9cafc07e2246f567f96b20c740504743d",
+      "run_id": "tokamak-675mw-q1000-eu_demo_fixed"
+    },
+    "eu_demo_scaled": {
+      "config": "EU-DEMO-like, scaled loads",
+      "evidence_label": "VERIFIED",
+      "q_eng": "6085/2168",
+      "q_eng_rounded": 2.8067,
+      "q_sci": "1000",
+      "q_wall": "5000/813",
+      "q_wall_rounded": 6.1501,
+      "receipt_sha256": "01c41a81ef15259316a843c80a5785d7d1dd858cf8346676b0f3796bd4257af7",
+      "run_id": "tokamak-675mw-q1000-eu_demo_scaled"
+    },
+    "he_pump_ceiling": {
+      "config": "He-pump ceiling (F=0)",
+      "evidence_label": "VERIFIED",
+      "q_eng": "616331/136610",
+      "q_eng_rounded": 4.5116,
+      "q_sci": "1000",
+      "q_wall": "105000/13661",
+      "q_wall_rounded": 7.6861,
+      "receipt_sha256": "10795e715ade634e3ce62f3ae777036d9717f1ee2bf1f6a0979aab8a6338ab28",
+      "run_id": "tokamak-675mw-q1000-he_pump_ceiling"
+    },
+    "helios_fixed": {
+      "config": "Helios-like, fixed loads (preconceptual)",
+      "evidence_label": "PLAUSIBLE",
+      "q_eng": "2266563060/455568067",
+      "q_eng_rounded": 4.9752,
+      "q_sci": "1000",
+      "q_wall": "4716234000/455568067",
+      "q_wall_rounded": 10.3524,
+      "receipt_sha256": "18ffeac9fd272ae9cd350ad6509b94f91bbc9867b25976c34b5875346e26ba44",
+      "run_id": "tokamak-675mw-q1000-helios_fixed"
+    },
+    "helios_scaled": {
+      "config": "Helios-like, scaled loads (preconceptual)",
+      "evidence_label": "PLAUSIBLE",
+      "q_eng": "251840340/39610603",
+      "q_eng_rounded": 6.3579,
+      "q_sci": "1000",
+      "q_wall": "524026000/39610603",
+      "q_wall_rounded": 13.2294,
+      "receipt_sha256": "361685ee24fe38b1c3dd132f92468754ec8487cb911968e57196cf7b0c26e63d",
+      "run_id": "tokamak-675mw-q1000-helios_scaled"
+    }
+  }
+}

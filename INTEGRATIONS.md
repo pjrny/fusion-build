@@ -27,7 +27,7 @@
   - Reviewed all `pjrny/hybrid-agent-gateway` branches in `/workspace/dbe-ddf-history/FLYWHEEL_BUILDS_AND_CHANNELS_REVIEW.md`.
   - Pushed `feature/flywheel-hybrid-mesh` (`94cfdf26` in `hybrid-agent-gateway`, copied to `cb105e2f` in private `pjrny/discovery-flywheel`):
     - Splits blind identities by isolation zone; gives Copilot, Meta, and Muse publish access on `general/flywheel-compare`.
-    - Adds R2-backed `POST/GET /v1/flywheel/results` (bucket `hybrid-agent-research` already exists in `Message@pjrny.com` Cloudflare account!).
+    - Adds R2-backed `POST/GET /v1/flywheel/results` (bucket `hybrid-agent-research` already exists in the existing Cloudflare account).
     - Enforces `flywheel-result` v1.2.0, `DDF-APP/v3.0` envelope, and `assumption_guard.v3.1`.
     - Moves local `wrangler dev` to port `8788`.
   - Holds Oscar's Wolf research archive (`2,965` files copied 2026-12-15) at `/workspace/dbe-ddf-history/source/`.
