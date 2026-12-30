@@ -47,8 +47,14 @@ class SupportsRequest(Protocol):
     ) -> HubResponse: ...
 
 
+# Cloudflare rejects the default "Python-urllib" signature (error 1010), so send an explicit one.
+DEFAULT_USER_AGENT = "fusion-build-hub-client/1.0 (+https://github.com/pjrny/fusion-build)"
+
+
 def urllib_transport(method: str, url: str, headers: Dict[str, str], body: Optional[bytes]) -> HubResponse:
-    req = urllib.request.Request(url, data=body, headers=headers, method=method)
+    merged = {"User-Agent": DEFAULT_USER_AGENT, "Accept": "application/json"}
+    merged.update(headers or {})
+    req = urllib.request.Request(url, data=body, headers=merged, method=method)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             raw = resp.read().decode("utf-8")
