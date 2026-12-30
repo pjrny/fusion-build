@@ -1,5 +1,13 @@
 type Gain = { value: string | null; unit: string };
 
+type DeltaBand = {
+  value: string | null;
+  calibration_status: string;
+  sensitivity_rank: number | null;
+  delta: { low: number | null; high: number | null; half_width: number | null };
+  evidence_source: { name?: string; kind?: string; status?: string };
+};
+
 type IndexFile = {
   notes: string;
   standing_675mw_q1000: Record<
@@ -45,6 +53,11 @@ type RunResult = {
   evidence_label: string;
   receipt_sha256: string;
   created_at: string;
+  calibration_status?: string;
+  discrepancy?: {
+    calibration_status: string;
+    gains: Record<string, DeltaBand>;
+  };
 };
 
 function show(value: string | null | undefined): string {
@@ -52,6 +65,24 @@ function show(value: string | null | undefined): string {
     return '<span class="unknown">UNKNOWN (unmodeled)</span>';
   }
   return value;
+}
+
+function showBand(band: DeltaBand | undefined): string {
+  if (!band) {
+    return '<span class="unknown">UNKNOWN (unmodeled)</span>';
+  }
+  const half = band.delta?.half_width;
+  const status = band.calibration_status || "UNVALIDATED";
+  if (band.value === null || band.value === undefined) {
+    return `<span class="unknown">UNKNOWN (unmodeled)</span><div class="muted">${status}</div>`;
+  }
+  if (half === null || half === undefined) {
+    return `<div class="muted">${status}</div>`;
+  }
+  const low = band.delta.low;
+  const high = band.delta.high;
+  const fmt = (n: number | null) => (n === null || n === undefined ? "?" : Number(n).toFixed(4));
+  return `<div class="delta">delta ±${fmt(half)} → [${fmt(low)}, ${fmt(high)}]</div><div class="muted">${status}</div>`;
 }
 
 function baseUrl(): string {
@@ -70,16 +101,24 @@ function render(index: IndexFile, runs: RunResult[]): void {
   const app = document.querySelector("#app");
   if (!app) return;
 
+  const runById = new Map(runs.map((run) => [run.run_id, run]));
+
   const standingRows = Object.values(index.standing_675mw_q1000)
-    .map(
-      (row) => `<tr>
+    .map((row) => {
+      const run = runById.get(row.run_id);
+      const gains = run?.discrepancy?.gains;
+      return `<tr>
         <td>${row.config}</td>
-        <td>${row.q_sci}</td>
-        <td>${row.q_eng_rounded.toFixed(4)}<div class="muted"><code>${row.q_eng}</code></div></td>
-        <td>${row.q_wall_rounded.toFixed(4)}<div class="muted"><code>${row.q_wall}</code></div></td>
-        <td>${row.evidence_label}</td>
-      </tr>`
-    )
+        <td>${row.q_sci}${gains ? `<div class="delta">${showBand(gains.q_sci)}</div>` : ""}</td>
+        <td>${row.q_eng_rounded.toFixed(4)}<div class="muted"><code>${row.q_eng}</code></div>${
+          gains ? `<div class="delta">${showBand(gains.q_eng)}</div>` : ""
+        }</td>
+        <td>${row.q_wall_rounded.toFixed(4)}<div class="muted"><code>${row.q_wall}</code></div>${
+          gains ? `<div class="delta">${showBand(gains.q_wall)}</div>` : ""
+        }</td>
+        <td>${row.evidence_label}<div class="muted">${run?.calibration_status ?? "UNVALIDATED"}</div></td>
+      </tr>`;
+    })
     .join("");
 
   const familyRows = index.families
@@ -94,32 +133,41 @@ function render(index: IndexFile, runs: RunResult[]): void {
     .join("");
 
   const ledgerRows = index.q_sci_ledger
-    .map(
-      (row) => `<tr>
+    .map((row) => {
+      const run = runById.get(row.run_id);
+      const gains = run?.discrepancy?.gains;
+      return `<tr>
         <td>${row.q_sci}</td>
         <td><code>${row.alpha_heating_fraction}</code></td>
         <td><code>${row.q_eng}</code></td>
         <td><code>${row.q_wall}</code></td>
+        <td>${gains ? showBand(gains.q_sci) : "—"}</td>
+        <td>${gains ? showBand(gains.q_eng) : "—"}</td>
+        <td>${gains ? showBand(gains.q_wall) : "—"}</td>
         <td><code>${row.receipt_sha256.slice(0, 12)}…</code></td>
-      </tr>`
-    )
+      </tr>`;
+    })
     .join("");
 
   const receiptRows = runs
-    .map(
-      (run) => `<tr>
+    .map((run) => {
+      const gains = run.discrepancy?.gains;
+      return `<tr>
         <td><code>${run.run_id}</code></td>
         <td>${run.status}</td>
-        <td>${show(run.q_sci.value)}</td>
-        <td>${show(run.q_eng.value)}</td>
-        <td>${show(run.q_wall.value)}</td>
+        <td>${show(run.q_sci.value)}<div class="delta">${showBand(gains?.q_sci)}</div></td>
+        <td>${show(run.q_eng.value)}<div class="delta">${showBand(gains?.q_eng)}</div></td>
+        <td>${show(run.q_wall.value)}<div class="delta">${showBand(gains?.q_wall)}</div></td>
         <td>${run.evidence_label}</td>
+        <td>${run.calibration_status ?? run.discrepancy?.calibration_status ?? "UNVALIDATED"}</td>
         <td><code>${run.receipt_sha256}</code></td>
-      </tr>`
-    )
+      </tr>`;
+    })
     .join("");
 
   const demo = index.standing_675mw_q1000.eu_demo_fixed;
+  const demoRun = runById.get(demo.run_id);
+  const demoGains = demoRun?.discrepancy?.gains;
 
   app.innerHTML = `
     <main>
@@ -131,8 +179,10 @@ function render(index: IndexFile, runs: RunResult[]): void {
       </p>
       <div class="banner">
         Nothing here is a validated reactor design. Q_sci, Q_eng, and Q_wall are
-        different gains and are shown separately. AI is never counted as energy gain.
-        Unmodeled values stay UNKNOWN.
+        different gains and are shown separately, each with its own delta band and
+        calibration status. AI is never counted as energy gain.
+        Unmodeled values stay UNKNOWN. Real calibrations remain TODO against named
+        sources such as the Fusion Equilibrium Challenge (9,121 DIII-D and MAST shots).
       </div>
 
       <section>
@@ -143,18 +193,32 @@ function render(index: IndexFile, runs: RunResult[]): void {
           Q_eng for the EU-DEMO-like fixed-load ledger is
           <strong>${demo.q_eng_rounded.toFixed(4)}</strong>, and whole-plant
           Q_wall is <strong>${demo.q_wall_rounded.toFixed(4)}</strong>.
+          Point values stay exact. Delta bands are uncalibrated priors until named
+          sources are ingested.
         </p>
         <div class="gains">
-          <div class="gain"><h3>Q_sci = P_fus / P_heat</h3><div class="value">${demo.q_sci}</div></div>
-          <div class="gain"><h3>Q_eng (net electric)</h3><div class="value">${demo.q_eng_rounded.toFixed(4)}</div></div>
-          <div class="gain"><h3>Q_wall (whole plant)</h3><div class="value">${demo.q_wall_rounded.toFixed(4)}</div></div>
+          <div class="gain">
+            <h3>Q_sci = P_fus / P_heat</h3>
+            <div class="value">${demo.q_sci}</div>
+            <div class="delta">${showBand(demoGains?.q_sci)}</div>
+          </div>
+          <div class="gain">
+            <h3>Q_eng (net electric)</h3>
+            <div class="value">${demo.q_eng_rounded.toFixed(4)}</div>
+            <div class="delta">${showBand(demoGains?.q_eng)}</div>
+          </div>
+          <div class="gain">
+            <h3>Q_wall (whole plant)</h3>
+            <div class="value">${demo.q_wall_rounded.toFixed(4)}</div>
+            <div class="delta">${showBand(demoGains?.q_wall)}</div>
+          </div>
         </div>
       </section>
 
       <section>
         <h2>675 MW, Q_sci = 1000 plant configs</h2>
         <table>
-          <thead><tr><th>Config</th><th>Q_sci</th><th>Q_eng</th><th>Q_wall</th><th>Evidence</th></tr></thead>
+          <thead><tr><th>Config</th><th>Q_sci + delta</th><th>Q_eng + delta</th><th>Q_wall + delta</th><th>Evidence / calibration</th></tr></thead>
           <tbody>${standingRows}</tbody>
         </table>
       </section>
@@ -162,7 +226,7 @@ function render(index: IndexFile, runs: RunResult[]): void {
       <section>
         <h2>Q_sci ledger (EU-DEMO-like fixed loads)</h2>
         <table>
-          <thead><tr><th>Q_sci</th><th>Alpha heating fraction</th><th>Q_eng</th><th>Q_wall</th><th>Receipt</th></tr></thead>
+          <thead><tr><th>Q_sci</th><th>Alpha heating fraction</th><th>Q_eng</th><th>Q_wall</th><th>Q_sci delta</th><th>Q_eng delta</th><th>Q_wall delta</th><th>Receipt</th></tr></thead>
           <tbody>${ledgerRows}</tbody>
         </table>
       </section>
@@ -178,7 +242,7 @@ function render(index: IndexFile, runs: RunResult[]): void {
       <section>
         <h2>Run receipts</h2>
         <table>
-          <thead><tr><th>Run</th><th>Status</th><th>Q_sci</th><th>Q_eng</th><th>Q_wall</th><th>Evidence</th><th>SHA-256</th></tr></thead>
+          <thead><tr><th>Run</th><th>Status</th><th>Q_sci</th><th>Q_eng</th><th>Q_wall</th><th>Evidence</th><th>Calibration</th><th>SHA-256</th></tr></thead>
           <tbody>${receiptRows}</tbody>
         </table>
       </section>

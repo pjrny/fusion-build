@@ -19,7 +19,7 @@ CREATED_AT = "2026-12-30T00:00:00Z"
 def _code_commit() -> str:
     # Pin a stable label for committed fixtures so receipts stay comparable
     # across clones. Live CLI runs still record the real git commit.
-    return "p0-tier0-fixture"
+    return "p1-p2-fixture"
 
 
 def generate() -> None:

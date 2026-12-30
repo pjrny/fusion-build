@@ -11,7 +11,7 @@
     "q_eng": "1641735/848296",
     "q_sci": "10000",
     "q_wall": "450000/106037",
-    "receipt_sha256": "877c07b3a4d0a9916c130c305f88fabd57cb99837573e3cca213496676cf4233",
+    "receipt_sha256": "400d4bc5a19ef43a8cb62dc128ca6eaeb9bd6d65540680a6abe197a25e064833",
     "solver_pack": "tier0_exact_kernel",
     "status": "COMMITTED"
   },

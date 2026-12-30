@@ -7,7 +7,7 @@ from fusion_build.kernel import (
     plant_power_balance,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = [
     "STANDING_CONFIGS",
     "alpha_heating_fraction",

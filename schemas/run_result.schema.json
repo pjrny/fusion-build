@@ -20,10 +20,16 @@
     "tier",
     "status",
     "receipt_sha256",
-    "created_at"
+    "created_at",
+    "discrepancy",
+    "uncertainty",
+    "sensitivity",
+    "active_learning",
+    "multifidelity",
+    "calibration_status"
   ],
   "properties": {
-    "schema": { "type": "string", "const": "fusion-build-run-result/0.1" },
+    "schema": { "type": "string", "const": "fusion-build-run-result/0.2" },
     "run_id": { "type": "string", "minLength": 1 },
     "input_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "code_version": { "type": "string", "minLength": 1 },
@@ -82,6 +88,27 @@
     },
     "receipt_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "created_at": { "type": "string", "minLength": 1 },
-    "ai_energy_gain_credit": { "type": "string", "const": "0" }
+    "ai_energy_gain_credit": { "type": "string", "const": "0" },
+    "calibration_status": {
+      "type": "string",
+      "enum": ["EXACT_IDENTITY", "UNVALIDATED", "TODO", "SYNTHETIC_TEST_ONLY", "CALIBRATED"]
+    },
+    "discrepancy": {
+      "type": "object",
+      "required": ["method", "calibration_status", "gains", "quantities", "calibration_todos"],
+      "properties": {
+        "method": { "type": "string" },
+        "model": { "type": "string" },
+        "calibration_status": { "type": "string" },
+        "gains": { "type": "object" },
+        "quantities": { "type": "object" },
+        "calibration_todos": { "type": "array" },
+        "notes": { "type": "string" }
+      }
+    },
+    "uncertainty": { "type": "object" },
+    "sensitivity": { "type": "object" },
+    "active_learning": { "type": "object" },
+    "multifidelity": { "type": "object" }
   }
 }
