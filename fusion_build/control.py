@@ -30,6 +30,9 @@ class ControlError(ValueError):
     pass
 
 
+from .registry import family_by_slug, load_families
+
+
 def load_hub_request_schema() -> Dict[str, Any]:
     return json.loads((REPO_ROOT / "schemas" / "hub_request.schema.json").read_text(encoding="utf-8"))
 
@@ -117,6 +120,19 @@ def handle_control_request(
     request_type = normalized["request_type"]
     response: Dict[str, Any]
     if request_type == "run_composite":
+        try:
+            family_by_slug(normalized["family"])
+        except KeyError:
+            response = {
+                "request_type": request_type,
+                "status": "REJECTED",
+                "replay": False,
+                "error": "UNKNOWN_FAMILY",
+                "reason": f"Unknown fusion family {normalized['family']!r}",
+                "known_families": [p.slug for p in load_families()],
+            }
+            store.put(normalized["idempotency_key"], {"request": normalized, "response": response})
+            return response
         result = build_run_result(
             family=normalized["family"],
             parameters=normalized.get("parameters") or {},
