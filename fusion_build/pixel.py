@@ -20,23 +20,24 @@ TIERS = ("PROVED", "CONDITIONAL", "OPEN", "SEMANTICALLY_UNVERIFIED")
 # User-facing composite children for this build.
 COMPOSITE_CHILDREN = (
     "core_plasma",
-    "exhaust_divertor",
-    "magnets",
+    "heating",
+    "magnets_driver",
     "blanket_tritium",
-    "plant_recirculation",
-    "capital",
+    "exhaust_divertor",
+    "balance_of_plant",
+    "controls",
 )
 
 # Extensive quantities that must be owned by exactly one child.
 EXTENSIVE_OWNERS = {
     "p_fus_mw": "core_plasma",
-    "p_aux_mw": "core_plasma",
-    "p_th_mw": "plant_recirculation",
-    "p_gross_mw": "plant_recirculation",
-    "p_pump_mw": "plant_recirculation",
-    "p_recirc_mw": "plant_recirculation",
-    "p_net_mw": "plant_recirculation",
-    "capital_usd": "capital",
+    "p_aux_mw": "heating",
+    "p_th_mw": "balance_of_plant",
+    "p_gross_mw": "balance_of_plant",
+    "p_pump_mw": "balance_of_plant",
+    "p_recirc_mw": "balance_of_plant",
+    "p_net_mw": "balance_of_plant",
+    "capital_usd": "balance_of_plant",
 }
 
 
@@ -55,6 +56,10 @@ class Quantity:
     evidence_label: str
     tier: str
     imas_path: Optional[str] = None
+    delta: Optional[Dict[str, Any]] = None
+    evidence_source: Optional[Dict[str, Any]] = None
+    calibration_status: Optional[str] = None
+    sensitivity_rank: Optional[int] = None
 
     def __post_init__(self) -> None:
         if self.evidence_label not in EVIDENCE_LABELS:
@@ -65,7 +70,7 @@ class Quantity:
             self.value = to_fraction(self.value)
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        payload = {
             "name": self.name,
             "value": frac_str(self.value),
             "unit": self.unit,
@@ -74,6 +79,15 @@ class Quantity:
             "tier": self.tier,
             "imas_path": self.imas_path,
         }
+        if self.delta is not None:
+            payload["delta"] = self.delta
+        if self.evidence_source is not None:
+            payload["evidence_source"] = self.evidence_source
+        if self.calibration_status is not None:
+            payload["calibration_status"] = self.calibration_status
+        if self.sensitivity_rank is not None:
+            payload["sensitivity_rank"] = self.sensitivity_rank
+        return payload
 
 
 @dataclass
@@ -150,7 +164,7 @@ class Hyperedge:
 
 @dataclass
 class CompositePixel:
-    """Reactor parent plus six subsystem children, aggregated without double counting."""
+    """Reactor parent plus seven subsystem children, aggregated without double counting."""
 
     parent: Pixel
     children: Dict[str, Pixel]
@@ -508,7 +522,7 @@ class HypergraphEngine:
         return "UNMODELED" if status == "COMMITTED" else status
 
     def _plant_writes(self) -> str:
-        plant = self.composite.child("plant_recirculation")
+        plant = self.composite.child("balance_of_plant")
         if plant.value("p_recirc_mw") is None:
             return "UNMODELED"
         return "COMMITTED"
@@ -519,7 +533,7 @@ def default_hyperedges() -> List[Hyperedge]:
         Hyperedge(
             id="H-power-balance",
             kind="power_balance",
-            participants=("core_plasma", "blanket_tritium", "plant_recirculation"),
+            participants=("core_plasma", "heating", "blanket_tritium", "balance_of_plant"),
             writer="hyperedge.power_balance",
             outputs=("alpha_heating_fraction", "knife_edge_sensitivity"),
         ),
@@ -540,9 +554,23 @@ def default_hyperedges() -> List[Hyperedge]:
         Hyperedge(
             id="H-plant-recirc",
             kind="plant_recirculation",
-            participants=("core_plasma", "plant_recirculation"),
+            participants=("core_plasma", "heating", "balance_of_plant"),
             writer="hyperedge.plant_recirculation",
             outputs=("q_eng", "q_wall", "p_net_mw"),
+        ),
+        Hyperedge(
+            id="H-heating",
+            kind="heating",
+            participants=("core_plasma", "heating"),
+            writer="hyperedge.heating",
+            outputs=("p_aux_mw",),
+        ),
+        Hyperedge(
+            id="H-controls",
+            kind="controls",
+            participants=("core_plasma", "controls"),
+            writer="hyperedge.controls",
+            outputs=("control_precision_df",),
         ),
     ]
 

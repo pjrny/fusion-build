@@ -192,7 +192,7 @@
       "q_eng": "44415/44584",
       "q_sci": "10",
       "q_wall": "11250/5573",
-      "receipt_sha256": "cf5147dbaac758150f6a98f3466cc74e5aa6878c5b1c2f5f9ad5adfae55e7901",
+      "receipt_sha256": "4223ec97566e5f2f4a1e689933f5f3074b260f50058f0f5af946a9b16daa5bff",
       "run_id": "tokamak-675mw-q10-eu_demo_fixed"
     },
     {
@@ -200,7 +200,7 @@
       "q_eng": "82755/47048",
       "q_sci": "100",
       "q_wall": "22500/5881",
-      "receipt_sha256": "8d8cb71cd0bcc9ef708857a6f78fdec037575799715f252cc6534d0961436b60",
+      "receipt_sha256": "46ea69cab9af2e263c21fcfb319b3b433ffdb200ceb36c7e781762499b642054",
       "run_id": "tokamak-675mw-q100-eu_demo_fixed"
     },
     {
@@ -208,7 +208,7 @@
       "q_eng": "164295/85672",
       "q_sci": "1000",
       "q_wall": "45000/10709",
-      "receipt_sha256": "5056dcc1a8f0699e7c5f9cda92c487a9cafc07e2246f567f96b20c740504743d",
+      "receipt_sha256": "6c887b8017948e0e5158172a9fc56dd4032208bc69caddc9c522d2dbfb5b0a11",
       "run_id": "tokamak-675mw-q1000-eu_demo_fixed"
     },
     {
@@ -216,7 +216,7 @@
       "q_eng": "1641735/848296",
       "q_sci": "10000",
       "q_wall": "450000/106037",
-      "receipt_sha256": "877c07b3a4d0a9916c130c305f88fabd57cb99837573e3cca213496676cf4233",
+      "receipt_sha256": "23d8c8d20f001dd08e74319f206698b2addb64354f1c60efd0d07ad92c3966c6",
       "run_id": "tokamak-675mw-q10000-eu_demo_fixed"
     }
   ],
@@ -240,7 +240,7 @@
       "q_sci": "1000",
       "q_wall": "45000/10709",
       "q_wall_rounded": 4.2021,
-      "receipt_sha256": "5056dcc1a8f0699e7c5f9cda92c487a9cafc07e2246f567f96b20c740504743d",
+      "receipt_sha256": "6c887b8017948e0e5158172a9fc56dd4032208bc69caddc9c522d2dbfb5b0a11",
       "run_id": "tokamak-675mw-q1000-eu_demo_fixed"
     },
     "eu_demo_scaled": {
@@ -251,7 +251,7 @@
       "q_sci": "1000",
       "q_wall": "5000/813",
       "q_wall_rounded": 6.1501,
-      "receipt_sha256": "01c41a81ef15259316a843c80a5785d7d1dd858cf8346676b0f3796bd4257af7",
+      "receipt_sha256": "85cec1bc423675f792d3d47804323398472f77513b1be99829b786872e21ea6e",
       "run_id": "tokamak-675mw-q1000-eu_demo_scaled"
     },
     "he_pump_ceiling": {
@@ -262,7 +262,7 @@
       "q_sci": "1000",
       "q_wall": "105000/13661",
       "q_wall_rounded": 7.6861,
-      "receipt_sha256": "10795e715ade634e3ce62f3ae777036d9717f1ee2bf1f6a0979aab8a6338ab28",
+      "receipt_sha256": "ad2d28977063e8eb0c457d659eb223d45603080e09a3dc87652b775a6f7616b2",
       "run_id": "tokamak-675mw-q1000-he_pump_ceiling"
     },
     "helios_fixed": {
@@ -273,7 +273,7 @@
       "q_sci": "1000",
       "q_wall": "4716234000/455568067",
       "q_wall_rounded": 10.3524,
-      "receipt_sha256": "18ffeac9fd272ae9cd350ad6509b94f91bbc9867b25976c34b5875346e26ba44",
+      "receipt_sha256": "a29dd322511bef31d016c0b4a1fc4bf645c1eaed2b13510b665b0079e6929715",
       "run_id": "tokamak-675mw-q1000-helios_fixed"
     },
     "helios_scaled": {
@@ -284,7 +284,7 @@
       "q_sci": "1000",
       "q_wall": "524026000/39610603",
       "q_wall_rounded": 13.2294,
-      "receipt_sha256": "361685ee24fe38b1c3dd132f92468754ec8487cb911968e57196cf7b0c26e63d",
+      "receipt_sha256": "85e5c13ea64a14494f7b374e404ea97ed80042e8a513c6d38892309f0562e427",
       "run_id": "tokamak-675mw-q1000-helios_scaled"
     }
   }

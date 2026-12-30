@@ -18,18 +18,21 @@ from fusion_build.pixel import (
 )
 
 
-def test_composite_has_six_children():
+def test_composite_has_seven_children():
     out = run_tokamak_tier0()
     children = out["pixel_graph"]["children"]
     assert set(children) == set(COMPOSITE_CHILDREN)
+    assert len(COMPOSITE_CHILDREN) == 7
 
 
 def test_parent_gains_recomputed_from_extensive_totals():
     out = run_tokamak_tier0()
     parent = out["pixel_graph"]["parent"]["state"]
     core = out["pixel_graph"]["children"]["core_plasma"]["state"]
-    plant = out["pixel_graph"]["children"]["plant_recirculation"]["state"]
+    plant = out["pixel_graph"]["children"]["balance_of_plant"]["state"]
+    heating = out["pixel_graph"]["children"]["heating"]["state"]
     assert parent["p_fus_mw"]["value"] == core["p_fus_mw"]["value"]
+    assert parent["p_aux_mw"]["value"] == heating["p_aux_mw"]["value"]
     assert parent["p_net_mw"]["value"] == plant["p_net_mw"]["value"]
     assert parent["q_sci"]["value"] == "1000"
     assert parent["q_eng"]["value"] == plant["q_eng"]["value"]
@@ -41,11 +44,13 @@ def test_unmodeled_children_stay_null():
     out = run_tokamak_tier0()
     exhaust = out["pixel_graph"]["children"]["exhaust_divertor"]["state"]
     blanket = out["pixel_graph"]["children"]["blanket_tritium"]["state"]
-    capital = out["pixel_graph"]["children"]["capital"]["state"]
+    plant = out["pixel_graph"]["children"]["balance_of_plant"]["state"]
+    magnets = out["pixel_graph"]["children"]["magnets_driver"]["state"]
     assert exhaust["q_peak_mw_m2"]["value"] is None
     assert blanket["tbr"]["value"] is None
     assert blanket["startup_inventory_kg"]["value"] is None
-    assert capital["capital_usd"]["value"] is None
+    assert plant["capital_usd"]["value"] is None
+    assert magnets["major_radius_m"]["value"] is None
     assert out["outputs"]["tbr"]["value"] is None
     assert out["outputs"]["capital_usd"]["value"] is None
 
@@ -56,7 +61,7 @@ def test_double_count_rejected():
     )
     qty = modeled_quantity("p_fus_mw", F(675), "MW", "a", "VERIFIED", "PROVED")
     composite.children["core_plasma"].write(qty)
-    composite.children["plant_recirculation"].write(
+    composite.children["balance_of_plant"].write(
         modeled_quantity("p_fus_mw", F(675), "MW", "b", "VERIFIED", "PROVED")
     )
     with pytest.raises(PixelError, match="DOUBLE_COUNT"):
