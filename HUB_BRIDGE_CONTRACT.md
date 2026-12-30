@@ -11,7 +11,7 @@ This contract plugs the Fusion Build into that **exact same hub** with its own l
 ## 2. Current Live State of `pjrny/hybrid-agent-gateway` (Read-Only Audit, 2026-12-29)
 
 - **Repository:** `pjrny/hybrid-agent-gateway` (private)
-- **Live Cloudflare Worker:** `https://hybrid-agent-gateway.message-0ad.workers.dev` (Account: `Message@pjrny.com`, `0adfeaaccd1d2cfa389d7bcd33b55ee4`; D1: `hybrid-agent-messages`; R2: `hybrid-agent-research`)
+- **Live Cloudflare Worker:** `https://hybrid-agent-gateway.message-0ad.workers.dev` (D1: `hybrid-agent-messages`; R2: `hybrid-agent-research`)
 - **`main` commit:** `bada1f10` (v0.2.0 messaging core)
 - **Open PR #6 (`feat/register-voidcity-node1` → `main`, commit `d3d19a5d`):** Registers `voidcity-node1` with least-privilege scope: `allowed_projects: ["general"]`, `allowed_channels: ["general"]`, `permissions: ["messages:read", "messages:send"]`, `approvals: []`, per-agent SHA-256 hashed token in KV `AGENT_KEYS` (`agent:voidcity-node1`). **Still OPEN, not merged.**
 - **Teammate branches (not yet merged to `main`):**

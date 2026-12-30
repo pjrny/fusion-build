@@ -27,7 +27,7 @@
 - **DNS Authority Check (via Cloudflare DoH `NS` lookup):**
   - `pjrny.com` → `ns43.domaincontrol.com`, `ns44.domaincontrol.com` (**GoDaddy DNS**, NOT Cloudflare).
   - `patronjourney.com` → `ns45.domaincontrol.com`, `ns46.domaincontrol.com` (**GoDaddy DNS**, NOT Cloudflare).
-- **Cloudflare API (`Message@pjrny.com`, account `0adfeaaccd1d2cfa389d7bcd33b55ee4`):**
+- **Cloudflare API (the existing Cloudflare account):**
   - **Existing Workers (28):** includes `hybrid-agent-gateway`, `voidcity`, `flywheel-overview`, `flywheel-free-check`, `df2-overnight-pilot`, `qco-dbe-ecsim`, `lingua-mortalis`, `assetidprotocol`.
   - **Existing D1 databases (8):** includes `hybrid-agent-messages`, `voidcity`, `df2-taxonomy-review`, `asset-registry`.
   - **Existing R2 buckets (2):** `hybrid-agent-research`, `asset-passport-files`.
@@ -44,7 +44,7 @@
 
 | Plugin / Service | Live Connector Status (Read-Only Check) | What It Can Do for Fusion Build | Verified Free Tier (Official Page, 2026-12-29) | Can Connector Provision? | Verdict |
 |---|---|---|---|---|---|
-| **Cloudflare** (API / Workers / R2 / D1) | Connected via API token; `Message@pjrny.com` holds HAG, `voidcity`, `hybrid-agent-research` R2, `hybrid-agent-messages` D1 | Primary Hybrid Hub transport + zero-egress secondary artifact store (R2) + lightweight metadata index (D1) | Workers: 100k req/day, 10 ms CPU; R2: 10 GB/mo, $0 egress; D1: 5 GB, 5M reads/day ([Workers](https://developers.cloudflare.com/workers/platform/pricing/), [R2](https://developers.cloudflare.com/r2/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/)) | Yes (via Wrangler/API — **not used here**) | **USE** (Hub + R2 artifact mirror) |
+| **Cloudflare** (API / Workers / R2 / D1) | Connected via API token; the existing Cloudflare account holds HAG, `voidcity`, `hybrid-agent-research` R2, `hybrid-agent-messages` D1 | Primary Hybrid Hub transport + zero-egress secondary artifact store (R2) + lightweight metadata index (D1) | Workers: 100k req/day, 10 ms CPU; R2: 10 GB/mo, $0 egress; D1: 5 GB, 5M reads/day ([Workers](https://developers.cloudflare.com/workers/platform/pricing/), [R2](https://developers.cloudflare.com/r2/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/)) | Yes (via Wrangler/API — **not used here**) | **USE** (Hub + R2 artifact mirror) |
 | **Hugging Face** (`user-huggingface-skills`) | Connected as `atxdelay` (`is_pro: false`, scopes include `write-repos`, `jobs`) | **Best secondary home for the public NSF fusion dataset** (Parquet/JSONL + Dataset Viewer + DOI-ready dataset card) and optional interactive Gradio/Docker Space | Public repos: best-effort free storage & CDN; Private repos: 100 GB free ([HF Storage Limits](https://huggingface.co/docs/hub/en/storage-limits), [HF Pricing](https://huggingface.co/pricing)) | Yes (`createRepo`, `hfFsWrite`, `dynamicSpace`, `hfJobs`) | **USE** (Primary open dataset host + public demo Space) |
 | **Supabase** (`user-supabase`) | Connected to `pjrny's Org` (`lwbfahpipvqbcsurjewp`), **0 projects** | Secondary relational Postgres ledger for simulation runs, parameter sweeps, and provenance queries (alternative/backup to Cloud SQL, which has no always-free tier) | 500 MB DB, 50k MAU, 5 GB egress, max 2 active projects; **pauses after 1 week inactivity** ([Supabase Pricing](https://supabase.com/pricing)) | Yes (project creation/migrations — **not run**) | **USE** (Secondary Postgres run ledger; watch 1-week pause) |
 | **Vercel** (`user-vercel`) | Connected to team `p` (`p-0203`, Hobby plan), **0 projects** | Secondary static/Next.js frontend mirror for a public Fusion Observatory / Dataset Explorer (e.g. `fusion.pjrny.com`) | Hobby: free non-commercial, 100 GB bandwidth/mo, custom domain ([Vercel Pricing](https://vercel.com/pricing)) | Yes (deployment/project tools — **not run**) | **MAYBE** (Good secondary UI mirror if not using Firebase Hosting/CF Pages; Hobby is non-commercial) |
@@ -62,7 +62,7 @@
 ## 4. Recommended Minimal Secondary Stack (Zero New Spend)
 
 1. **Primary Workbench & Compute:** Google AI Studio Build Mode + Cloud Run (within always-free quota + hard admission gate) + **Tailscale local CPU workers** (TESTIVAL PC 8-core/32 GB RAM, Wolf, Mac).
-2. **Primary Messaging & Zero-Egress Artifact Mirror:** Existing Cloudflare `Message@pjrny.com` (`hybrid-agent-gateway` Worker + `hybrid-agent-research` R2 bucket).
+2. **Primary Messaging & Zero-Egress Artifact Mirror:** Existing Cloudflare the existing Cloudflare account (`hybrid-agent-gateway` Worker + `hybrid-agent-research` R2 bucket).
 3. **Secondary Relational Run Ledger:** **Supabase** Free Tier (1 new project in `pjrny's Org` — requires Oscar's approval; remember 1-week pause rule).
 4. **Public NSF Dataset & Demo Host:** **Hugging Face** (`atxdelay` — public dataset repo + optional Space — requires Oscar's approval).
 5. **Custom Subdomain (`fusion.pjrny.com`):** Manual CNAME in GoDaddy DNS panel (or migrate `pjrny.com` NS to Cloudflare) — requires Oscar.
