@@ -8,5 +8,10 @@ web/dist/
 web/public/data/
 .fusion_build_dedupe.json
 .fusion_build_workbench_runs.json
+.fusion_build_hub_bridge.json
+.fusion_build_worker_store.json
+.fusion_build_worker_jobs.json
+.fusion_build_hypotheses.json
+.fusion_build_jobs.json
 *.egg-info/
 .pytest_cache/

@@ -1,0 +1,11 @@
+{
+  "phase": "P3",
+  "status": "PASS",
+  "live_hub_called": false,
+  "standing_numbers_unchanged": true,
+  "reference_oracle_tests": 13,
+  "pytest_tests": 65,
+  "pytest_tests_plus_reference": 78,
+  "permission_denial": ["T-DENY-01", "T-DENY-02", "T-DENY-03", "T-DENY-04"],
+  "notes": "Mock hub only. fusion-node1 is not registered on live hybrid-agent-gateway main. No deploy."
+}
