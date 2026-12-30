@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pjrny/fusion-build/schemas/fusion_run_request.schema.json",
+  "title": "FusionRunRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "requester", "family", "parameters", "idempotency_key"],
+  "properties": {
+    "request_id": { "type": "string", "minLength": 1 },
+    "requester": { "type": "string", "minLength": 1 },
+    "family": { "type": "string", "minLength": 1 },
+    "parameters": { "type": "object" },
+    "idempotency_key": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string" }
+  }
+}

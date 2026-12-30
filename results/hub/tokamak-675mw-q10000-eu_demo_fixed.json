@@ -1,0 +1,19 @@
+{
+  "channel": "fusion-sim",
+  "correlation_id": "tokamak-675mw-q10000-eu_demo_fixed",
+  "from_agent": "fusion-node1",
+  "idempotency_key": "tokamak-675mw-q10000-eu_demo_fixed",
+  "kind": "fusion.job.result",
+  "message_id": "msg-tokamak-675mw-q10000-eu_demo_fixed",
+  "payload": {
+    "evidence_label": "VERIFIED",
+    "fusion_family": "tokamak",
+    "q_eng": "1641735/848296",
+    "q_sci": "10000",
+    "q_wall": "450000/106037",
+    "receipt_sha256": "877c07b3a4d0a9916c130c305f88fabd57cb99837573e3cca213496676cf4233",
+    "solver_pack": "tier0_exact_kernel",
+    "status": "COMMITTED"
+  },
+  "project": "general"
+}

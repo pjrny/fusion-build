@@ -4,3 +4,8 @@ __pycache__/
 .env.*
 node_modules/
 .venv/
+web/dist/
+web/public/data/
+.fusion_build_dedupe.json
+*.egg-info/
+.pytest_cache/

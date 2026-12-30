@@ -1,0 +1,19 @@
+{
+  "channel": "fusion-sim",
+  "correlation_id": "tokamak-675mw-q1000-helios_fixed",
+  "from_agent": "fusion-node1",
+  "idempotency_key": "tokamak-675mw-q1000-helios_fixed",
+  "kind": "fusion.job.result",
+  "message_id": "msg-tokamak-675mw-q1000-helios_fixed",
+  "payload": {
+    "evidence_label": "PLAUSIBLE",
+    "fusion_family": "tokamak",
+    "q_eng": "2266563060/455568067",
+    "q_sci": "1000",
+    "q_wall": "4716234000/455568067",
+    "receipt_sha256": "18ffeac9fd272ae9cd350ad6509b94f91bbc9867b25976c34b5875346e26ba44",
+    "solver_pack": "tier0_exact_kernel",
+    "status": "COMMITTED"
+  },
+  "project": "general"
+}
