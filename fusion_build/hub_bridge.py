@@ -8,6 +8,7 @@ live Worker.
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 from pathlib import Path
@@ -28,6 +29,8 @@ from fusion_build.hypothesis import HypothesisStore
 from fusion_build.jobs import JobStore
 
 DEFAULT_STORE = Path(".fusion_build_hub_bridge.json")
+DEFAULT_DISPATCH_STATE = Path(".fusion_build_dispatch_state.json")
+DISPATCH_STATE_ENV = "FUSION_DISPATCH_STATE"
 
 
 class HubBridge:
@@ -39,12 +42,20 @@ class HubBridge:
         jobs: Optional[JobStore] = None,
         hypotheses: Optional[HypothesisStore] = None,
         reply_channel: Optional[str] = None,
+        dispatch: Optional[bool] = None,
+        dispatcher: Optional[Any] = None,
     ) -> None:
         self.client = client
         self.dedupe = dedupe or DedupeStore()
         self.jobs = jobs or JobStore()
         self.hypotheses = hypotheses or HypothesisStore()
         self.reply_channel = reply_channel or client.channel
+        # Dispatch to live workers is on by default; with no live worker the job runs
+        # locally here, so behaviour without workers is unchanged. FUSION_DISPATCH=0 turns it off.
+        from fusion_build.dispatch import DISPATCH_ENV, env_flag
+
+        self.dispatch_enabled = env_flag(DISPATCH_ENV, True) if dispatch is None else dispatch
+        self.dispatcher = dispatcher
 
     def receive(self, envelope: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """Handle one already-fetched HAG envelope. Returns the posted result body."""
@@ -60,6 +71,8 @@ class HubBridge:
         return self._process_payload(payload, envelope)
 
     def poll_once(self, *, limit: int = 50) -> List[Dict[str, Any]]:
+        if self.dispatch_enabled:
+            return self._poll_dispatch()
         inbox = self.client.inbox(project=self.client.project, channel=self.client.channel, limit=limit)
         handled = []
         for message in inbox.get("messages") or []:
@@ -72,7 +85,31 @@ class HubBridge:
                 handled.append(result)
         return handled
 
-    def _process_payload(self, payload: Dict[str, Any], envelope: Dict[str, Any]) -> Dict[str, Any]:
+    def _poll_dispatch(self) -> List[Dict[str, Any]]:
+        if self.dispatcher is None:
+            from fusion_build.dispatch import Dispatcher, DispatchState
+
+            # In-memory unless the operator names a state file (the CLI does).
+            state_path = os.environ.get(DISPATCH_STATE_ENV)
+            self.dispatcher = Dispatcher(self, state=DispatchState(Path(state_path) if state_path else None))
+        events = self.dispatcher.poll_once()
+        handled: List[Dict[str, Any]] = []
+        for ev in events:
+            if ev.get("event") == "LOCAL_FALLBACK" and isinstance(ev.get("handled"), dict):
+                handled.append(ev["handled"])
+            elif "response" in ev and "posted" in ev:
+                handled.append(ev)  # local path (control requests, rejections, replays)
+            else:
+                handled.append(ev)
+        return handled
+
+    def _process_payload(
+        self,
+        payload: Dict[str, Any],
+        envelope: Dict[str, Any],
+        *,
+        provenance: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
         try:
             request = validate_hub_request(payload)
         except ControlError as exc:
@@ -95,7 +132,7 @@ class HubBridge:
         except Exception as exc:  # never crash the poll loop on one bad request
             return self._post_rejection(envelope, request, f"INTERNAL_ERROR: {type(exc).__name__}: {exc}")
 
-        posted = self._post_result(envelope, request, response)
+        posted = self._post_result(envelope, request, response, provenance=provenance)
         return {"ack": ack, "response": response, "posted": posted, "replay": replay}
 
     def _post_ack(self, original: Dict[str, Any], ack: Dict[str, Any]) -> Dict[str, Any]:
@@ -124,6 +161,8 @@ class HubBridge:
         original: Dict[str, Any],
         request: Dict[str, Any],
         response: Dict[str, Any],
+        *,
+        provenance: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         if response.get("hub_result"):
             export_envelope = response["hub_result"]
@@ -153,6 +192,8 @@ class HubBridge:
             "status": response.get("status"),
             "replay": response.get("replay", False),
         }
+        if provenance is not None:
+            wrapped_payload["dispatch"] = provenance
         if response["request_type"] == "submit_hypothesis":
             wrapped_payload["kind"] = "fusion.hypothesis.stored"
             wrapped_payload["payload"] = {
@@ -206,25 +247,67 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--once", action="store_true", help="Poll once and exit")
     parser.add_argument("--store", default=str(DEFAULT_STORE), help="Local idempotency store")
     parser.add_argument("--limit", type=int, default=50)
+    parser.add_argument("--dispatch-state", default=str(DEFAULT_DISPATCH_STATE), help="Worker registry and dispatch ledger")
+    parser.add_argument("--no-dispatch", action="store_true", help="Run every job locally (ignore workers)")
+    parser.add_argument(
+        "--no-local-fallback",
+        action="store_true",
+        help="Do not run jobs locally when no worker is alive; leave them waiting",
+    )
+    parser.add_argument("--workers", action="store_true", help="Print the worker registry and exit")
+    parser.add_argument("--loop", action="store_true", help="Keep polling (outbound only)")
+    parser.add_argument("--interval", type=float, default=15.0, help="Seconds between polls in --loop")
     return parser
 
 
+def _poll(args: argparse.Namespace) -> Dict[str, Any]:
+    from fusion_build.dispatch import Dispatcher, DispatchState
+
+    client = HubClient()
+    bridge = HubBridge(client, dedupe=DedupeStore(Path(args.store)), dispatch=False if args.no_dispatch else None)
+    if bridge.dispatch_enabled:
+        bridge.dispatcher = Dispatcher(
+            bridge,
+            state=DispatchState(Path(args.dispatch_state) if args.dispatch_state else None),
+            local_fallback=False if args.no_local_fallback else None,
+        )
+    if args.workers:
+        if bridge.dispatcher is None:
+            return {"dispatch": "disabled"}
+        bridge.dispatcher.poll_once()
+        return {"workers": bridge.dispatcher.registry_view()}
+    handled = bridge.poll_once(limit=args.limit)
+    out: Dict[str, Any] = {"handled": len(handled), "results": handled}
+    if bridge.dispatcher is not None:
+        out["workers"] = bridge.dispatcher.registry_view()
+    return out
+
+
 def main(argv: Optional[list[str]] = None) -> int:
+    import time
+
     parser = build_parser()
     args = parser.parse_args(argv)
-    try:
-        client = HubClient()
-        bridge = HubBridge(client, dedupe=DedupeStore(Path(args.store)))
-        handled = bridge.poll_once(limit=args.limit)
-    except (HubClientError, ControlError, OSError) as exc:
-        print(json.dumps({"status": "REJECTED", "reason": str(exc)}), file=sys.stderr)
-        return 2
-    print(json.dumps({"handled": len(handled), "results": handled}, indent=2, sort_keys=True, default=str))
+    while True:
+        try:
+            payload = _poll(args)
+            print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+        except (HubClientError, ControlError, OSError) as exc:
+            print(json.dumps({"status": "REJECTED", "reason": str(exc)}), file=sys.stderr)
+            if not args.loop:
+                return 2
+        except Exception as exc:  # the loop must survive unexpected errors
+            print(json.dumps({"status": "ERROR", "reason": f"{type(exc).__name__}: {exc}"}), file=sys.stderr)
+            if not args.loop:
+                return 2
+        if not args.loop:
+            break
+        time.sleep(max(args.interval, 1.0))
     if not args.once:
         print(
             json.dumps(
                 {
-                    "note": "Pass --once for a single poll. Continuous polling is opt-in and still outbound-only.",
+                    "note": "Pass --once for a single poll or --loop to keep polling. Polling is outbound-only.",
                 }
             ),
             file=sys.stderr,

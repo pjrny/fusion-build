@@ -32,6 +32,8 @@ MOCK_TOKENS = {
     "fusion-worker-wolf": "mock-token-fusion-worker-wolf",
     "fusion-worker-testival": "mock-token-fusion-worker-testival",
     "fusion-worker-testival-ubuntu": "mock-token-fusion-worker-testival-ubuntu",
+    "fusion-worker-mac": "mock-token-fusion-worker-mac",
+    "chatgpt-requester": "mock-token-chatgpt-requester",
 }
 
 GENERAL_CHANNELS = ("general", "fusion-sim")
@@ -70,6 +72,8 @@ def default_registry() -> Dict[str, Dict[str, Any]]:
         "fusion-worker-wolf": _agent_record("fusion-worker-wolf", **general),
         "fusion-worker-testival": _agent_record("fusion-worker-testival", **general),
         "fusion-worker-testival-ubuntu": _agent_record("fusion-worker-testival-ubuntu", **general),
+        "fusion-worker-mac": _agent_record("fusion-worker-mac", **general),
+        "chatgpt-requester": _agent_record("chatgpt-requester", **general),
         "oscar-human": _agent_record(
             "oscar-human",
             projects=["general", "ddf-flywheel"],

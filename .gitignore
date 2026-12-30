@@ -15,3 +15,5 @@ web/public/data/
 .fusion_build_jobs.json
 *.egg-info/
 .pytest_cache/
+.fusion_build_dispatch_state.json
+.fusion_build_worker_seen.json
