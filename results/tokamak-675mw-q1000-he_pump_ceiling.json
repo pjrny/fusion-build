@@ -18,7 +18,7 @@
         "pixel": "core_plasma",
         "q_eng_rank": 5,
         "reason": "A high-fidelity or experimental comparison on core_plasma would shrink that pixel's delta (half-width 500.0).",
-        "score": 25.027938520330853
+        "score": 25.023634493494505
       },
       {
         "delta_half_width": 1.0,
@@ -67,9 +67,9 @@
           "vendored": false
         },
         "pixel": "balance_of_plant",
-        "q_eng_rank": 1,
+        "q_eng_rank": 3,
         "reason": "A high-fidelity or experimental comparison on balance_of_plant would shrink that pixel's delta (half-width 0.05).",
-        "score": 0.6013339869902858
+        "score": 0.33674362547810116
       },
       {
         "delta_half_width": 0.08,
@@ -84,9 +84,9 @@
           "vendored": false
         },
         "pixel": "blanket_tritium",
-        "q_eng_rank": 3,
+        "q_eng_rank": 2,
         "reason": "A high-fidelity or experimental comparison on blanket_tritium would shrink that pixel's delta (half-width 0.08).",
-        "score": 0.08790571139189302
+        "score": 0.08725529251873551
       },
       {
         "delta_half_width": 0.05,
@@ -101,9 +101,9 @@
           "vendored": false
         },
         "pixel": "heating",
-        "q_eng_rank": 2,
+        "q_eng_rank": 1,
         "reason": "A high-fidelity or experimental comparison on heating would shrink that pixel's delta (half-width 0.05).",
-        "score": 0.014997666740269054
+        "score": 0.016419460228546248
       },
       {
         "delta_half_width": 0.01,
@@ -120,7 +120,7 @@
         "pixel": "controls",
         "q_eng_rank": 4,
         "reason": "A high-fidelity or experimental comparison on controls would shrink that pixel's delta (half-width 0.01).",
-        "score": 0.0011839198188601792
+        "score": 0.0010829880714828262
       }
     ],
     "recommended_pixel": "core_plasma",
@@ -209,13 +209,19 @@
         "vendored": false
       }
     ],
+    "delta_coordinates": "additive_residual",
     "gains": {
       "q_eng": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 2.0,
+        "bounds": {
           "high": 6.511609691823439,
           "low": 2.5116096918234394
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 2.0,
+          "high": 2.0,
+          "low": -2.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -236,11 +242,16 @@
         "value": "616331/136610"
       },
       "q_sci": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 500.0,
+        "bounds": {
           "high": 1500.0,
           "low": 500.0
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 500.0,
+          "high": 500.0,
+          "low": -500.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-FEC-QSCI",
@@ -261,11 +272,16 @@
         "value": "1000"
       },
       "q_wall": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 4.0,
+        "bounds": {
           "high": 11.686113754483566,
           "low": 3.686113754483566
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 4.0,
+          "high": 4.0,
+          "low": -4.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -288,11 +304,16 @@
     },
     "method": "kennedy_ohagan",
     "model": "y_obs = rho * y_model + delta + epsilon",
-    "notes": "Point values remain the exact Tier-0 standing numbers. Delta bands are uncalibrated priors until named sources are ingested. Q_sci, Q_eng, and Q_wall keep separate discrepancy terms.",
+    "notes": "Point values remain the exact Tier-0 standing numbers. delta.low/high are additive residuals around the point value; bounds.low/high are the derived absolute output interval. Delta bands are uncalibrated priors until named sources are ingested. Q_sci, Q_eng, and Q_wall keep separate discrepancy terms.",
     "quantities": {
       "alpha_heating_fraction": {
+        "bounds": {
+          "high": 0.9950248756218906,
+          "low": 0.9950248756218906
+        },
         "calibration_status": "EXACT_IDENTITY",
         "delta": {
+          "coordinates": "additive_residual",
           "half_width": 0.0,
           "high": 0.0,
           "low": 0.0
@@ -315,8 +336,13 @@
         "value": "200/201"
       },
       "capital_usd": {
+        "bounds": {
+          "high": null,
+          "low": null
+        },
         "calibration_status": "UNVALIDATED",
         "delta": {
+          "coordinates": "additive_residual",
           "half_width": null,
           "high": null,
           "low": null
@@ -335,13 +361,18 @@
         "notes": "Unmodeled quantity stays null. Delta is unknown, never zero.",
         "pixel": "balance_of_plant",
         "quantity": "capital_usd",
-        "sensitivity_rank": 1,
+        "sensitivity_rank": 3,
         "unit": "USD",
         "value": null
       },
       "control_precision_df": {
+        "bounds": {
+          "high": 4.950372515531794e-05,
+          "low": 4.950372515531794e-05
+        },
         "calibration_status": "EXACT_IDENTITY",
         "delta": {
+          "coordinates": "additive_residual",
           "half_width": 0.0,
           "high": 0.0,
           "low": 0.0
@@ -364,11 +395,16 @@
         "value": "2/40401"
       },
       "eta_h": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 0.05,
+        "bounds": {
           "high": 0.45,
           "low": 0.35000000000000003
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 0.05,
+          "high": 0.05,
+          "low": -0.05
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-FEC-QSCI",
@@ -388,12 +424,77 @@
         "unit": "1",
         "value": "2/5"
       },
-      "m_blanket": {
+      "eta_th": {
+        "bounds": {
+          "high": 0.51,
+          "low": 0.41000000000000003
+        },
         "calibration_status": "UNVALIDATED",
         "delta": {
-          "half_width": 0.08,
+          "coordinates": "additive_residual",
+          "half_width": 0.05,
+          "high": 0.05,
+          "low": -0.05
+        },
+        "evidence_source": {
+          "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
+          "citation": "Reuse published PROCESS plant-balance runs where available.",
+          "kind": "higher_fidelity_simulation",
+          "name": "PROCESS published plant studies",
+          "source_id": "FREG-076",
+          "status": "TODO",
+          "url": null,
+          "vendored": false
+        },
+        "method": "uncalibrated_prior",
+        "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
+        "pixel": "balance_of_plant",
+        "quantity": "eta_th",
+        "sensitivity_rank": null,
+        "unit": "1",
+        "value": "23/50"
+      },
+      "f_pump": {
+        "bounds": {
+          "high": 0.12000000000000001,
+          "low": 0.08
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 0.02,
+          "high": 0.02,
+          "low": -0.02
+        },
+        "evidence_source": {
+          "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
+          "citation": "Reuse published PROCESS plant-balance runs where available.",
+          "kind": "higher_fidelity_simulation",
+          "name": "PROCESS published plant studies",
+          "source_id": "FREG-076",
+          "status": "TODO",
+          "url": null,
+          "vendored": false
+        },
+        "method": "uncalibrated_prior",
+        "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
+        "pixel": "balance_of_plant",
+        "quantity": "f_pump",
+        "sensitivity_rank": null,
+        "unit": "1",
+        "value": "1/10"
+      },
+      "m_blanket": {
+        "bounds": {
           "high": 1.4238095238095239,
           "low": 1.2638095238095237
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 0.08,
+          "high": 0.08,
+          "low": -0.08
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-FEC-QSCI",
@@ -414,11 +515,16 @@
         "value": "1411/1050"
       },
       "p_aux_mw": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 0.16875,
+        "bounds": {
           "high": 0.84375,
           "low": 0.5062500000000001
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 0.16875,
+          "high": 0.16875,
+          "low": -0.16875
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-FEC-QSCI",
@@ -434,16 +540,21 @@
         "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
         "pixel": "heating",
         "quantity": "p_aux_mw",
-        "sensitivity_rank": 2,
+        "sensitivity_rank": 1,
         "unit": "MW",
         "value": "27/40"
       },
       "p_fus_mw": {
-        "calibration_status": "EXACT_IDENTITY",
-        "delta": {
-          "half_width": 0.0,
+        "bounds": {
           "high": 675.0,
           "low": 675.0
+        },
+        "calibration_status": "EXACT_IDENTITY",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 0.0,
+          "high": 0.0,
+          "low": -0.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-FEC-QSCI",
@@ -464,11 +575,16 @@
         "value": "675"
       },
       "p_gross_mw": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 20.0,
+        "bounds": {
           "high": 416.2127857142857,
           "low": 376.2127857142857
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 20.0,
+          "high": 20.0,
+          "low": -20.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -484,16 +600,21 @@
         "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
         "pixel": "balance_of_plant",
         "quantity": "p_gross_mw",
-        "sensitivity_rank": 1,
+        "sensitivity_rank": 3,
         "unit": "MW",
         "value": "5546979/14000"
       },
       "p_net_mw": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 30.0,
+        "bounds": {
           "high": 338.39207142857146,
           "low": 278.39207142857146
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 30.0,
+          "high": 30.0,
+          "low": -30.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -509,16 +630,21 @@
         "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
         "pixel": "balance_of_plant",
         "quantity": "p_net_mw",
-        "sensitivity_rank": 1,
+        "sensitivity_rank": 3,
         "unit": "MW",
         "value": "4317489/14000"
       },
       "p_pump_mw": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 10.0,
+        "bounds": {
           "high": 96.13321428571429,
           "low": 76.13321428571429
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 10.0,
+          "high": 10.0,
+          "low": -10.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -539,11 +665,16 @@
         "value": "241173/2800"
       },
       "p_recirc_mw": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 20.0,
+        "bounds": {
           "high": 107.82071428571429,
           "low": 67.82071428571429
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 20.0,
+          "high": 20.0,
+          "low": -20.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -559,16 +690,21 @@
         "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
         "pixel": "balance_of_plant",
         "quantity": "p_recirc_mw",
-        "sensitivity_rank": 1,
+        "sensitivity_rank": 3,
         "unit": "MW",
         "value": "122949/1400"
       },
       "p_th_mw": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 50.0,
+        "bounds": {
           "high": 911.3321428571429,
           "low": 811.3321428571429
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 50.0,
+          "high": 50.0,
+          "low": -50.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -584,16 +720,21 @@
         "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
         "pixel": "balance_of_plant",
         "quantity": "p_th_mw",
-        "sensitivity_rank": 1,
+        "sensitivity_rank": 3,
         "unit": "MW",
         "value": "241173/280"
       },
       "q_eng": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 2.0,
+        "bounds": {
           "high": 6.511609691823439,
           "low": 2.5116096918234394
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 2.0,
+          "high": 2.0,
+          "low": -2.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -614,11 +755,16 @@
         "value": "616331/136610"
       },
       "q_eng_ceiling": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 4.6,
+        "bounds": {
           "high": 9.2,
           "low": 0.0
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 4.6,
+          "high": 4.6,
+          "low": -4.6
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -639,8 +785,13 @@
         "value": "23/5"
       },
       "q_peak_mw_m2": {
+        "bounds": {
+          "high": null,
+          "low": null
+        },
         "calibration_status": "UNVALIDATED",
         "delta": {
+          "coordinates": "additive_residual",
           "half_width": null,
           "high": null,
           "low": null
@@ -664,11 +815,16 @@
         "value": null
       },
       "q_sci": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 500.0,
+        "bounds": {
           "high": 1500.0,
           "low": 500.0
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 500.0,
+          "high": 500.0,
+          "low": -500.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-FEC-QSCI",
@@ -689,11 +845,16 @@
         "value": "1000"
       },
       "q_wall": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 4.0,
+        "bounds": {
           "high": 11.686113754483566,
           "low": 3.686113754483566
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 4.0,
+          "high": 4.0,
+          "low": -4.0
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -714,11 +875,16 @@
         "value": "105000/13661"
       },
       "q_wall_ceiling": {
-        "calibration_status": "UNVALIDATED",
-        "delta": {
-          "half_width": 7.842844338213325,
+        "bounds": {
           "high": 15.68568867642665,
           "low": 0.0
+        },
+        "calibration_status": "UNVALIDATED",
+        "delta": {
+          "coordinates": "additive_residual",
+          "half_width": 7.842844338213325,
+          "high": 7.842844338213325,
+          "low": -7.842844338213325
         },
         "evidence_source": {
           "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
@@ -739,8 +905,13 @@
         "value": "26250/3347"
       },
       "startup_inventory_kg": {
+        "bounds": {
+          "high": null,
+          "low": null
+        },
         "calibration_status": "UNVALIDATED",
         "delta": {
+          "coordinates": "additive_residual",
           "half_width": null,
           "high": null,
           "low": null
@@ -764,8 +935,13 @@
         "value": null
       },
       "tbr": {
+        "bounds": {
+          "high": null,
+          "low": null
+        },
         "calibration_status": "UNVALIDATED",
         "delta": {
+          "coordinates": "additive_residual",
           "half_width": null,
           "high": null,
           "low": null
@@ -784,7 +960,7 @@
         "notes": "Unmodeled quantity stays null. Delta is unknown, never zero.",
         "pixel": "blanket_tritium",
         "quantity": "tbr",
-        "sensitivity_rank": 3,
+        "sensitivity_rank": 2,
         "unit": "1",
         "value": null
       }
@@ -824,6 +1000,14 @@
     "eta_h": {
       "unit": "1",
       "value": "2/5"
+    },
+    "eta_th": {
+      "unit": "1",
+      "value": "23/50"
+    },
+    "f_pump": {
+      "unit": "1",
+      "value": "1/10"
     },
     "m_blanket": {
       "unit": "1",
@@ -911,6 +1095,24 @@
             "tier": "OPEN",
             "unit": "USD",
             "value": null,
+            "writer": "tier0_exact_kernel"
+          },
+          "eta_th": {
+            "evidence_label": "VERIFIED",
+            "imas_path": null,
+            "name": "eta_th",
+            "tier": "PROVED",
+            "unit": "1",
+            "value": "23/50",
+            "writer": "tier0_exact_kernel"
+          },
+          "f_pump": {
+            "evidence_label": "VERIFIED",
+            "imas_path": null,
+            "name": "f_pump",
+            "tier": "PROVED",
+            "unit": "1",
+            "value": "1/10",
             "writer": "tier0_exact_kernel"
           },
           "p_gross_mw": {
@@ -1417,14 +1619,14 @@
     "value": "105000/13661"
   },
   "reason": null,
-  "receipt_sha256": "716433b0d3f249c1237bbf399ab0e9e4b89e30efafb980d5c572bf43e770ff1b",
+  "receipt_sha256": "ad2d28977063e8eb0c457d659eb223d45603080e09a3dc87652b775a6f7616b2",
   "run_id": "tokamak-675mw-q1000-he_pump_ceiling",
   "schema": "fusion-build-run-result/0.2",
   "sensitivity": {
     "dominant_pixel": {
-      "q_eng": "balance_of_plant",
+      "q_eng": "heating",
       "q_sci": "core_plasma",
-      "q_wall": "blanket_tritium"
+      "q_wall": "balance_of_plant"
     },
     "gain_quantity_ranks": {
       "q_eng": 1,
@@ -1435,12 +1637,12 @@
     "notes": "Ranks are separate for Q_sci, Q_eng, and Q_wall. A rank of 1 means that pixel's delta dominates that gain's spread.",
     "pixel_ranks": {
       "q_eng": {
-        "balance_of_plant": 1,
-        "blanket_tritium": 3,
+        "balance_of_plant": 3,
+        "blanket_tritium": 2,
         "controls": 4,
         "core_plasma": 5,
         "exhaust_divertor": 7,
-        "heating": 2,
+        "heating": 1,
         "magnets_driver": 6
       },
       "q_sci": {
@@ -1453,13 +1655,13 @@
         "magnets_driver": 4
       },
       "q_wall": {
-        "balance_of_plant": 7,
-        "blanket_tritium": 1,
-        "controls": 3,
-        "core_plasma": 4,
-        "exhaust_divertor": 6,
-        "heating": 2,
-        "magnets_driver": 5
+        "balance_of_plant": 1,
+        "blanket_tritium": 2,
+        "controls": 4,
+        "core_plasma": 5,
+        "exhaust_divertor": 7,
+        "heating": 3,
+        "magnets_driver": 6
       }
     },
     "sobol_method": "sobol_saltelli_first_order",
@@ -1469,46 +1671,86 @@
   "tier": "PROVED",
   "uncertainty": {
     "interval": {
+      "half_widths": {
+        "eta_h": 0.05,
+        "eta_th": 0.05,
+        "f_pump": 0.02,
+        "m_blanket": 0.08,
+        "p_fus_mw": 0.0,
+        "q_sci": 500.0
+      },
       "method": "interval_arithmetic",
-      "notes": "Enclosure of the Tier-0 plant hyperedge. Point values stay exact Fractions.",
+      "notes": "Enclosure of the Tier-0 plant hyperedge over every declared nonzero parameter delta. Point values stay exact Fractions.",
+      "parameters": [
+        "q_sci",
+        "p_fus_mw",
+        "eta_h",
+        "m_blanket",
+        "eta_th",
+        "f_pump"
+      ],
       "q_eng": {
-        "high": 4.540677966101695,
-        "low": 4.426682933830917
+        "high": 6.288081501795829,
+        "low": 3.2876092266626373
       },
       "q_sci": {
         "high": 1500.0,
         "low": 500.0
       },
       "q_wall": {
-        "high": 7.737656595431098,
-        "low": 7.535524616047079
+        "high": 10.16067849677869,
+        "low": 6.000960153624579
       }
     },
     "monte_carlo": {
+      "half_widths": {
+        "eta_h": 0.05,
+        "eta_th": 0.05,
+        "f_pump": 0.02,
+        "m_blanket": 0.08,
+        "p_fus_mw": 0.0,
+        "q_sci": 500.0
+      },
       "method": "monte_carlo_ensemble",
       "n": 256,
-      "notes": "Ensemble uses the uncalibrated Q_sci prior. Standing Fraction values are unchanged.",
+      "notes": "Ensemble samples every declared parameter residual. Standing Fraction values are unchanged.",
+      "parameters": [
+        "q_sci",
+        "p_fus_mw",
+        "eta_h",
+        "m_blanket",
+        "eta_th",
+        "f_pump"
+      ],
       "q_eng": {
-        "high": 4.540648579790328,
-        "low": 4.427718259995678,
-        "mean": 4.506000812498091,
+        "high": 6.007636886455707,
+        "low": 3.4828401777354427,
+        "mean": 4.568852920625411,
         "n": 256
       },
       "q_sci": {
-        "high": 1499.247217761862,
-        "low": 503.12728921495295,
-        "mean": 1026.0469686276497,
+        "high": 1495.126085344938,
+        "low": 504.59876947462277,
+        "mean": 1025.267318128124,
         "n": 256
       },
       "q_wall": {
-        "high": 7.7376044886579765,
-        "low": 7.537360419966095,
-        "mean": 7.676168287057709,
+        "high": 9.889020544857209,
+        "low": 6.170202345408195,
+        "mean": 7.731350723414436,
         "n": 256
       },
       "seed": 1000
     },
-    "notes": "Uncertainty is propagated through the plant hyperedge. Q_sci, Q_eng, and Q_wall bands are reported separately.",
+    "notes": "Uncertainty is propagated through the plant hyperedge using every declared pixel discrepancy. Q_sci, Q_eng, and Q_wall bands are reported separately.",
+    "propagated_parameters": [
+      "q_sci",
+      "p_fus_mw",
+      "eta_h",
+      "m_blanket",
+      "eta_th",
+      "f_pump"
+    ],
     "status": "UNVALIDATED"
   }
 }

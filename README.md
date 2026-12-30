@@ -64,7 +64,7 @@ GitHub Pages publishes `web/` from `main` via `.github/workflows/pages.yml`. If 
 - Conventional tokamak pack at Tier 0 only (0-D power balance).
 - All 146 registry tools carry typed family, role, license, maturity tier, and open/closed metadata.
 - Composite reactors use seven subsystem pixels with one writer per quantity.
-- Reduced-model outputs carry a Kennedy-O'Hagan discrepancy term. Real calibrations are TODO entries against named sources (including the Fusion Equilibrium Challenge, 9,121 DIII-D and MAST shots, referenced only). Uncalibrated results stay `UNVALIDATED`.
+- Reduced-model outputs carry a Kennedy-O'Hagan discrepancy term. `delta.low/high` are additive residuals around the point value; absolute bounds are stored separately. Real calibrations are TODO entries against named sources (including the Fusion Equilibrium Challenge, 9,121 DIII-D and MAST shots, referenced only). Uncalibrated results stay `UNVALIDATED`.
 
 ## What is NOT validated
 

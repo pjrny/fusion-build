@@ -4,7 +4,8 @@ type DeltaBand = {
   value: string | null;
   calibration_status: string;
   sensitivity_rank: number | null;
-  delta: { low: number | null; high: number | null; half_width: number | null };
+  delta: { low: number | null; high: number | null; half_width: number | null; coordinates?: string };
+  bounds?: { low: number | null; high: number | null };
   evidence_source: { name?: string; kind?: string; status?: string };
 };
 
@@ -81,8 +82,10 @@ function showBand(band: DeltaBand | undefined): string {
   }
   const low = band.delta.low;
   const high = band.delta.high;
+  const boundLow = band.bounds?.low ?? null;
+  const boundHigh = band.bounds?.high ?? null;
   const fmt = (n: number | null) => (n === null || n === undefined ? "?" : Number(n).toFixed(4));
-  return `<div class="delta">delta ±${fmt(half)} → [${fmt(low)}, ${fmt(high)}]</div><div class="muted">${status}</div>`;
+  return `<div class="delta">residual delta [${fmt(low)}, ${fmt(high)}]</div><div class="delta">absolute bounds [${fmt(boundLow)}, ${fmt(boundHigh)}]</div><div class="muted">${status}</div>`;
 }
 
 function baseUrl(): string {

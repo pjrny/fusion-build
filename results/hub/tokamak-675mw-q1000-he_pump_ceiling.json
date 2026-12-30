@@ -6,12 +6,52 @@
   "kind": "fusion.job.result",
   "message_id": "msg-tokamak-675mw-q1000-he_pump_ceiling",
   "payload": {
+    "delta_coordinates": "additive_residual",
     "evidence_label": "VERIFIED",
     "fusion_family": "tokamak",
     "q_eng": "616331/136610",
+    "q_eng_delta": {
+      "bounds": {
+        "high": 6.511609691823439,
+        "low": 2.5116096918234394
+      },
+      "calibration_status": "UNVALIDATED",
+      "delta": {
+        "coordinates": "additive_residual",
+        "half_width": 2.0,
+        "high": 2.0,
+        "low": -2.0
+      }
+    },
     "q_sci": "1000",
+    "q_sci_delta": {
+      "bounds": {
+        "high": 1500.0,
+        "low": 500.0
+      },
+      "calibration_status": "UNVALIDATED",
+      "delta": {
+        "coordinates": "additive_residual",
+        "half_width": 500.0,
+        "high": 500.0,
+        "low": -500.0
+      }
+    },
     "q_wall": "105000/13661",
-    "receipt_sha256": "716433b0d3f249c1237bbf399ab0e9e4b89e30efafb980d5c572bf43e770ff1b",
+    "q_wall_delta": {
+      "bounds": {
+        "high": 11.686113754483566,
+        "low": 3.686113754483566
+      },
+      "calibration_status": "UNVALIDATED",
+      "delta": {
+        "coordinates": "additive_residual",
+        "half_width": 4.0,
+        "high": 4.0,
+        "low": -4.0
+      }
+    },
+    "receipt_sha256": "ad2d28977063e8eb0c457d659eb223d45603080e09a3dc87652b775a6f7616b2",
     "solver_pack": "tier0_exact_kernel",
     "status": "COMMITTED"
   },

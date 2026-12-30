@@ -2,7 +2,9 @@
 
 Every reduced-model pixel output is a point value plus a discrepancy term
 delta with provenance. Exact Tier-0 standing numbers stay on the Fraction
-path; delta is an additive band around that point value.
+path. Delta is always stored as an additive residual band around the point
+value: y_obs ≈ y_model + delta. Absolute output bounds are derived
+separately as [value + delta.low, value + delta.high].
 
 Kennedy-O'Hagan:
     y_obs(x) = rho * y_model(x) + delta(x) + epsilon
@@ -39,6 +41,8 @@ PRIOR_HALF_WIDTH = {
     "alpha_heating_fraction": 0.0,  # exact identity given Q_sci
     "knife_edge_sensitivity": 0.0,
     "eta_h": 0.05,
+    "eta_th": 0.05,
+    "f_pump": 0.02,
     "m_blanket": 0.08,
     "control_precision_df": 0.0,
 }
@@ -79,13 +83,34 @@ class Discrepancy:
                 "low": self.delta_low,
                 "high": self.delta_high,
                 "half_width": self.delta_half_width,
+                "coordinates": "additive_residual",
             },
+            "bounds": absolute_bounds(self.value, self.delta_low, self.delta_high),
             "evidence_source": dict(self.evidence_source),
             "calibration_status": self.calibration_status,
             "sensitivity_rank": self.sensitivity_rank,
             "method": self.method,
             "notes": self.notes,
         }
+
+
+def absolute_bounds(
+    value: Any,
+    delta_low: Optional[float],
+    delta_high: Optional[float],
+) -> Dict[str, Optional[float]]:
+    """Convert an additive residual band into absolute output bounds."""
+    numeric = _as_float(value)
+    if numeric is None or delta_low is None or delta_high is None:
+        return {"low": None, "high": None}
+    return {"low": numeric + float(delta_low), "high": numeric + float(delta_high)}
+
+
+def residual_band(half_width: Optional[float]) -> Dict[str, Optional[float]]:
+    if half_width is None:
+        return {"low": None, "high": None, "half_width": None}
+    half = abs(float(half_width))
+    return {"low": -half, "high": half, "half_width": half}
 
 
 def _as_float(value: Any) -> Optional[float]:
@@ -244,10 +269,8 @@ def discrepancy_for_output(
         pixel=pixel,
         value=point,
         unit=unit,
-        delta_low=None if half is None or numeric is None else (
-            max(0.0, numeric - half) if quantity in {"q_sci", "q_eng", "q_wall"} else numeric - half
-        ),
-        delta_high=None if half is None or numeric is None else numeric + half,
+        delta_low=None if half is None else -abs(half),
+        delta_high=None if half is None else abs(half),
         delta_half_width=half,
         evidence_source=source,
         calibration_status=status,
@@ -277,6 +300,8 @@ PIXEL_FOR_OUTPUT = {
     "capital_usd": "balance_of_plant",
     "m_blanket": "blanket_tritium",
     "eta_h": "heating",
+    "eta_th": "balance_of_plant",
+    "f_pump": "balance_of_plant",
     "control_precision_df": "controls",
 }
 
@@ -319,12 +344,15 @@ def attach_discrepancy_block(
     return {
         "method": "kennedy_ohagan",
         "model": "y_obs = rho * y_model + delta + epsilon",
+        "delta_coordinates": "additive_residual",
         "calibration_status": run_status,
         "gains": gains,
         "quantities": quantities,
         "calibration_todos": todos_for_family(family),
         "notes": (
             "Point values remain the exact Tier-0 standing numbers. "
+            "delta.low/high are additive residuals around the point value; "
+            "bounds.low/high are the derived absolute output interval. "
             "Delta bands are uncalibrated priors until named sources are ingested. "
             "Q_sci, Q_eng, and Q_wall keep separate discrepancy terms."
         ),

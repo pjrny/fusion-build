@@ -99,6 +99,7 @@
       "properties": {
         "method": { "type": "string" },
         "model": { "type": "string" },
+        "delta_coordinates": { "type": "string", "const": "additive_residual" },
         "calibration_status": { "type": "string" },
         "gains": { "type": "object" },
         "quantities": { "type": "object" },

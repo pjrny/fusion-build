@@ -267,6 +267,28 @@ def run_tokamak_tier0(
         ),
         (
             "balance_of_plant",
+            modeled_quantity(
+                "eta_th",
+                cfg.eta_th,
+                "1",
+                TIER0_WRITER,
+                cfg.evidence_label,
+                _norm_tier(cfg.tier),
+            ),
+        ),
+        (
+            "balance_of_plant",
+            modeled_quantity(
+                "f_pump",
+                cfg.f_pump,
+                "1",
+                TIER0_WRITER,
+                cfg.evidence_label,
+                _norm_tier(cfg.tier),
+            ),
+        ),
+        (
+            "balance_of_plant",
             unknown_quantity("capital_usd", "USD", writer=TIER0_WRITER),
         ),
     ]
@@ -353,6 +375,8 @@ def run_tokamak_tier0(
         "q_eng_ceiling": {"value": frac_str(plant["q_eng_ceiling"]), "unit": "1"},
         "q_wall_ceiling": {"value": frac_str(plant["q_wall_ceiling"]), "unit": "1"},
         "eta_h": {"value": frac_str(cfg.eta_h), "unit": "1"},
+        "eta_th": {"value": frac_str(cfg.eta_th), "unit": "1"},
+        "f_pump": {"value": frac_str(cfg.f_pump), "unit": "1"},
         "m_blanket": {"value": frac_str(cfg.m_blanket), "unit": "1"},
         "control_precision_df": {"value": frac_str(df), "unit": "1"},
         "tbr": {"value": None, "unit": "1"},

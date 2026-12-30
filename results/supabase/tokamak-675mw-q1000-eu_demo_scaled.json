@@ -23,6 +23,24 @@
               "value": null,
               "writer": "tier0_exact_kernel"
             },
+            "eta_th": {
+              "evidence_label": "VERIFIED",
+              "imas_path": null,
+              "name": "eta_th",
+              "tier": "CONDITIONAL",
+              "unit": "1",
+              "value": "3/8",
+              "writer": "tier0_exact_kernel"
+            },
+            "f_pump": {
+              "evidence_label": "VERIFIED",
+              "imas_path": null,
+              "name": "f_pump",
+              "tier": "CONDITIONAL",
+              "unit": "1",
+              "value": "1/10",
+              "writer": "tier0_exact_kernel"
+            },
             "p_gross_mw": {
               "evidence_label": "VERIFIED",
               "imas_path": null,
@@ -517,10 +535,105 @@
     "run_id": "tokamak-675mw-q1000-eu_demo_scaled"
   },
   "receipts": {
-    "receipt_sha256": "52a599ee4ec45dd6a1dd611503ccdc11a2f8c2ea98937e11634d4416f5ccd32c",
+    "receipt_sha256": "85cec1bc423675f792d3d47804323398472f77513b1be99829b786872e21ea6e",
     "run_id": "tokamak-675mw-q1000-eu_demo_scaled"
   },
   "results": {
+    "discrepancy": {
+      "delta_coordinates": "additive_residual",
+      "gains": {
+        "q_eng": {
+          "bounds": {
+            "high": 4.806734317343174,
+            "low": 0.8067343173431736
+          },
+          "calibration_status": "UNVALIDATED",
+          "delta": {
+            "coordinates": "additive_residual",
+            "half_width": 2.0,
+            "high": 2.0,
+            "low": -2.0
+          },
+          "evidence_source": {
+            "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
+            "citation": "Reuse published PROCESS plant-balance runs where available.",
+            "kind": "higher_fidelity_simulation",
+            "name": "PROCESS published plant studies",
+            "source_id": "FREG-076",
+            "status": "TODO",
+            "url": null,
+            "vendored": false
+          },
+          "method": "uncalibrated_prior",
+          "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
+          "pixel": "balance_of_plant",
+          "quantity": "q_eng",
+          "sensitivity_rank": 1,
+          "unit": "1",
+          "value": "6085/2168"
+        },
+        "q_sci": {
+          "bounds": {
+            "high": 1500.0,
+            "low": 500.0
+          },
+          "calibration_status": "UNVALIDATED",
+          "delta": {
+            "coordinates": "additive_residual",
+            "half_width": 500.0,
+            "high": 500.0,
+            "low": -500.0
+          },
+          "evidence_source": {
+            "calibration_id": "CAL-TOK-FEC-QSCI",
+            "citation": "Harmonized multi-machine fusion equilibrium benchmark: 9,121 DIII-D and MAST shots (98 GB) in Parquet",
+            "kind": "real_shot_data",
+            "name": "Fusion Equilibrium Challenge",
+            "source_id": "FREG-130",
+            "status": "TODO",
+            "url": "https://fusion-equilibrium-challenge.sophelio.io/data/",
+            "vendored": false
+          },
+          "method": "uncalibrated_prior",
+          "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
+          "pixel": "core_plasma",
+          "quantity": "q_sci",
+          "sensitivity_rank": 1,
+          "unit": "1",
+          "value": "1000"
+        },
+        "q_wall": {
+          "bounds": {
+            "high": 10.150061500615006,
+            "low": 2.1500615006150063
+          },
+          "calibration_status": "UNVALIDATED",
+          "delta": {
+            "coordinates": "additive_residual",
+            "half_width": 4.0,
+            "high": 4.0,
+            "low": -4.0
+          },
+          "evidence_source": {
+            "calibration_id": "CAL-TOK-PROCESS-PUBLISHED",
+            "citation": "Reuse published PROCESS plant-balance runs where available.",
+            "kind": "higher_fidelity_simulation",
+            "name": "PROCESS published plant studies",
+            "source_id": "FREG-076",
+            "status": "TODO",
+            "url": null,
+            "vendored": false
+          },
+          "method": "uncalibrated_prior",
+          "notes": "Uncalibrated prior. Real calibration is a TODO against the named source. No shot or high-fidelity residual has been ingested.",
+          "pixel": "balance_of_plant",
+          "quantity": "q_wall",
+          "sensitivity_rank": 1,
+          "unit": "1",
+          "value": "5000/813"
+        }
+      }
+    },
     "evidence_label": "VERIFIED",
     "outputs": {
       "ai_energy_gain_credit": {
@@ -542,6 +655,14 @@
       "eta_h": {
         "unit": "1",
         "value": "2/5"
+      },
+      "eta_th": {
+        "unit": "1",
+        "value": "3/8"
+      },
+      "f_pump": {
+        "unit": "1",
+        "value": "1/10"
       },
       "m_blanket": {
         "unit": "1",

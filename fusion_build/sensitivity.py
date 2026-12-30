@@ -23,8 +23,16 @@ PIXEL_FACTOR_HALF_WIDTH = {
     "magnets_driver": 1.0,      # unmodeled geometry; no Tier-0 Q coupling
     "blanket_tritium": 0.08,    # m_blanket prior
     "exhaust_divertor": 1.0,    # unmodeled q_peak
-    "balance_of_plant": 0.05,   # eta_th relative prior
+    "balance_of_plant": 0.05,   # eta_th / f_pump prior (eta_th uses this width)
     "controls": 0.01,           # relative Q_sci control band
+}
+
+# Residual half-widths for plant parameters that enter the ledger.
+PARAMETER_HALF_WIDTH = {
+    "eta_h": 0.05,
+    "m_blanket": 0.08,
+    "eta_th": 0.05,
+    "f_pump": 0.02,
 }
 
 
@@ -38,16 +46,19 @@ def _evaluate_gains(
     """Map pixel discrepancy factors onto the Tier-0 plant ledger.
 
     core_plasma shifts Q_sci; heating shifts eta_h; blanket shifts M;
-    balance_of_plant shifts eta_th; controls shift Q_sci by the F-01a-like
-    relative band. Magnets and exhaust do not enter the 0-D ledger, so their
-    Tier-0 gain effect is zero — they still dominate their own unmodeled
-    outputs.
+    balance_of_plant shifts eta_th and f_pump; controls shift Q_sci by the
+    F-01a-like relative band. Magnets and exhaust do not enter the 0-D ledger,
+    so their Tier-0 gain effect is zero — they still dominate their own
+    unmodeled outputs.
     """
     cfg = STANDING_CONFIGS[plant_config]
     q = max(q_sci + factors.get("core_plasma", 0.0) + q_sci * factors.get("controls", 0.0), 1e-6)
     eta_h = max(float(cfg.eta_h) + factors.get("heating", 0.0), 1e-6)
     m_blanket = max(float(cfg.m_blanket) + factors.get("blanket_tritium", 0.0), 1e-6)
     eta_th = max(float(cfg.eta_th) + factors.get("balance_of_plant", 0.0), 1e-6)
+    # Scale the balance-of-plant factor onto f_pump with the declared pump prior.
+    pump_scale = PARAMETER_HALF_WIDTH["f_pump"] / PARAMETER_HALF_WIDTH["eta_th"]
+    f_pump = max(float(cfg.f_pump) + factors.get("balance_of_plant", 0.0) * pump_scale, 0.0)
 
     from fusion_build.kernel import PlantLedgerConfig
 
@@ -56,7 +67,7 @@ def _evaluate_gains(
         m_blanket=to_fraction(str(m_blanket)),
         eta_th=to_fraction(str(eta_th)),
         eta_h=to_fraction(str(eta_h)),
-        f_pump=cfg.f_pump,
+        f_pump=to_fraction(str(f_pump)),
         f_other_mw=cfg.f_other_mw,
         evidence_label=cfg.evidence_label,
         tier=cfg.tier,

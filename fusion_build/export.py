@@ -15,6 +15,15 @@ from fusion_build.schema import validate_run_result
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+def _gain_delta(result: Dict[str, Any], gain: str) -> Dict[str, Any]:
+    band = ((result.get("discrepancy") or {}).get("gains") or {}).get(gain) or {}
+    return {
+        "delta": band.get("delta"),
+        "bounds": band.get("bounds"),
+        "calibration_status": band.get("calibration_status"),
+    }
+
+
 def _canonical_numbers(result: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "run_id": result["run_id"],
@@ -25,6 +34,10 @@ def _canonical_numbers(result: Dict[str, Any]) -> Dict[str, Any]:
         "outputs": result["outputs"],
         "evidence_label": result["evidence_label"],
         "status": result["status"],
+        "delta_coordinates": (result.get("discrepancy") or {}).get("delta_coordinates"),
+        "q_sci_delta": _gain_delta(result, "q_sci"),
+        "q_eng_delta": _gain_delta(result, "q_eng"),
+        "q_wall_delta": _gain_delta(result, "q_wall"),
     }
 
 
@@ -60,6 +73,10 @@ def supabase_row(result: Dict[str, Any]) -> Dict[str, Any]:
             "q_wall": result["q_wall"]["value"],
             "evidence_label": result["evidence_label"],
             "outputs": result["outputs"],
+            "discrepancy": {
+                "delta_coordinates": (result.get("discrepancy") or {}).get("delta_coordinates"),
+                "gains": (result.get("discrepancy") or {}).get("gains"),
+            },
         },
         "receipts": {
             "run_id": result["run_id"],
@@ -117,6 +134,10 @@ def write_hf_layout(result: Dict[str, Any], root: Optional[Path] = None) -> Path
         "receipt_sha256": result["receipt_sha256"],
         "created_at": result["created_at"],
         "outputs": result["outputs"],
+        "delta_coordinates": (result.get("discrepancy") or {}).get("delta_coordinates"),
+        "q_sci_delta": _gain_delta(result, "q_sci"),
+        "q_eng_delta": _gain_delta(result, "q_eng"),
+        "q_wall_delta": _gain_delta(result, "q_wall"),
     }
     jsonl_path = data_dir / "runs.jsonl"
     existing = []
@@ -181,6 +202,10 @@ def hub_envelope(result: Dict[str, Any]) -> Dict[str, Any]:
             "q_eng": result["q_eng"]["value"],
             "q_wall": result["q_wall"]["value"],
             "evidence_label": result["evidence_label"],
+            "delta_coordinates": (result.get("discrepancy") or {}).get("delta_coordinates"),
+            "q_sci_delta": _gain_delta(result, "q_sci"),
+            "q_eng_delta": _gain_delta(result, "q_eng"),
+            "q_wall_delta": _gain_delta(result, "q_wall"),
         },
     }
 
